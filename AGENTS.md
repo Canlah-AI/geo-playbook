@@ -4,7 +4,7 @@ Instructions for any AI coding or research assistant (Codex, Cursor, OpenClaw, C
 
 **Use this when the user asks to** audit or plan a website's visibility in AI answers (ChatGPT, Google AI Overviews and AI Mode, Perplexity, Copilot); find out why AI gets the business's facts wrong or never names it; build a question pool and baseline; pick target questions; write pages that AI quotes; plan off-site listings, corrections and bylined articles; run a monthly retest; or write compliant copy in a regulated industry. Also for GEO, AEO and "LLM SEO" questions, and to check claims such as "you need llms.txt".
 
-**How to use this file in another project**: copy `AGENTS.md` and the `references/` folder into the project root (or add this repository as a submodule and point your agent at it). All links below are relative to this file.
+**How to use this file in another project**: copy `AGENTS.md` and the `plugins/geo-playbook/skills/geo-playbook/references/` folder (as `references/`) into the project root (or add this repository as a submodule and point your agent at it). All links below are relative to this file.
 
 The method in one sentence: **write facts in clean visible HTML, let crawlers in, make machines sure which business it is, then get onto the third-party pages AI already reads, and measure with the same ruler every month.** 把事实用干净的可见 HTML 写出来，让爬虫进得来，让机器认得出是这一家，再想办法出现在 AI 本来就在抓的第三方页上。
 
@@ -16,7 +16,7 @@ Evidence base: Canlah AI's own measurements on Singapore businesses in five indu
 2. **Read-only until the baseline is saved.** Do not change robots.txt, WAF rules, meta tags, business profiles or the facts page before step 3 is complete. Ask before any change to the user's site or accounts. Draft outreach; the user sends it.
 3. **Label every claim**: "measured n/N", "measured, 1 case" or "not measured". Never invent a number. Anything you could not fetch is "not retrieved".
 4. **Name the rulers correctly**: "Model-API visibility baseline · OpenAI leg", "Gemini model leg", Search Console generative AI impressions. Never call an API result "what users see". Never add rulers into one score.
-5. **Compliance before copy.** Decide the side (step 0) before writing a single sentence. This is not legal advice; follow the stop and sign-off rules in [references/sides-and-compliance.md](references/sides-and-compliance.md).
+5. **Compliance before copy.** Decide the side (step 0) before writing a single sentence. This is not legal advice; follow the stop and sign-off rules in [references/sides-and-compliance.md](plugins/geo-playbook/skills/geo-playbook/references/sides-and-compliance.md).
 6. **Anything that names competitors is internal** (brand question 6, competitor tables, rank lists). Never put it in client-facing or public material.
 7. **Never judge a page by faking a crawler user-agent and reading the content.** Browser UA for content, crawler UA for status codes only.
 
@@ -24,11 +24,11 @@ Evidence base: Canlah AI's own measurements on Singapore businesses in five indu
 
 | File | Load for |
 |---|---|
-| [references/sides-and-compliance.md](references/sides-and-compliance.md) | Step 0; any copy on a regulated side; reviews, prices, comparisons |
-| [references/audit-checklist.md](references/audit-checklist.md) | Steps 1, 2 and the per-page gates in step 5 |
-| [references/measurement.md](references/measurement.md) | Steps 3, 4 and 7 |
-| [references/page-types.md](references/page-types.md) | Step 5 (46 page types, block order, what AI copies) |
-| [references/myths.md](references/myths.md) | When anyone proposes llms.txt, schema everywhere, paid listings, view-chasing, blocking GPTBot |
+| [references/sides-and-compliance.md](plugins/geo-playbook/skills/geo-playbook/references/sides-and-compliance.md) | Step 0; any copy on a regulated side; reviews, prices, comparisons |
+| [references/audit-checklist.md](plugins/geo-playbook/skills/geo-playbook/references/audit-checklist.md) | Steps 1, 2 and the per-page gates in step 5 |
+| [references/measurement.md](plugins/geo-playbook/skills/geo-playbook/references/measurement.md) | Steps 3, 4 and 7 |
+| [references/page-types.md](plugins/geo-playbook/skills/geo-playbook/references/page-types.md) | Step 5 (46 page types, block order, what AI copies) |
+| [references/myths.md](plugins/geo-playbook/skills/geo-playbook/references/myths.md) | When anyone proposes llms.txt, schema everywhere, paid listings, view-chasing, blocking GPTBot |
 
 When a detail is not in the references, fetch the full chapter as Markdown: take the chapter URL listed at the end and replace the trailing slash with `.md` (for example https://canlah.ai/playbook/start.md). All chapters: https://canlah.ai/playbook/index.md (English) · https://canlah.ai/zh/playbook/index.md (Chinese original). Chapters are long; fetch only the one the current step needs. Quote the book's limits along with its numbers.
 
@@ -41,7 +41,7 @@ Before asking, read what is public so the questions are specific: the home page,
 Then ask the user in one message (mark every answer "to verify"):
 
 - Legal name exactly as registered, main market, licence or registration numbers.
-- **Side questions** (decide in this order; full table in [sides-and-compliance.md §1](references/sides-and-compliance.md)):
+- **Side questions** (decide in this order; full table in [sides-and-compliance.md §1](plugins/geo-playbook/skills/geo-playbook/references/sides-and-compliance.md)):
   1. Does opening the business, or doing the work, need a licence or a personal professional registration? **No** → provisionally *unregulated*; run the reverse checks below. **Yes** → Q2.
   2. May prices be written as a range? **No** → *strict* (stop asking). **Yes** → Q3.
   3. Are testimonials or peer comparisons banned outright (→ *strict*), allowed with conditions (→ *light*), or not specifically regulated (→ *unregulated*, even with a licence)?
@@ -67,7 +67,7 @@ Example, a B2B software company: no licence needed (Q1 no); the copy makes no he
 
 ## Step 1 · Door check, read-only (开门体检)
 
-Goal: prove whether AI crawlers can read the page text. The door multiplies everything by 0 or 1. Details: [audit-checklist.md §1](references/audit-checklist.md).
+Goal: prove whether AI crawlers can read the page text. The door multiplies everything by 0 or 1. Details: [audit-checklist.md §1](plugins/geo-playbook/skills/geo-playbook/references/audit-checklist.md).
 
 Everything here is read-only. You only fetch, you never change anything, and you save every raw response (headers, HTML, robots.txt) under `door_<date>/` as the receipt.
 
@@ -103,7 +103,7 @@ Key readings: `OAI-SearchBot` = 0 in the logs → door closed or site undiscover
 
 ## Step 2 · Identity check, read-only (认对人)
 
-Goal: machines must be sure which business this is, and quote its facts correctly. Details: [audit-checklist.md §2](references/audit-checklist.md).
+Goal: machines must be sure which business this is, and quote its facts correctly. Details: [audit-checklist.md §2](plugins/geo-playbook/skills/geo-playbook/references/audit-checklist.md).
 
 You can run:
 - Extract the 14 hard facts from the site (legal name, registration number, licence number + lookup link, practitioners with registration numbers, address, phone, hours by day, year founded, languages, main services, devices/materials, insurance/subsidy scope, rework policy, last verified date) into `facts-table.csv` with source / verified date / publishable? / owner.
@@ -116,7 +116,7 @@ Outputs: `facts-table.csv`, `profiles-5.csv`, `exclusions.md`, spelling mismatch
 
 ## Step 3 · Freeze the question pool and baseline, then fix (冻题池与基线)
 
-Goal: one ruler for the whole quarter. Details: [measurement.md §3–4](references/measurement.md).
+Goal: one ruler for the whole quarter. Details: [measurement.md §3–4](plugins/geo-playbook/skills/geo-playbook/references/measurement.md).
 
 1. **Question pool (30)**: only from buyers' own words before purchase, active ad keywords, real queries (Search Console, autocomplete, Bing grounding queries), and questions already listed on competitor or directory pages; each with evidence. Never generate questions yourself. Ratios: ≥18 with a location, ≥9 with price words, ≤3 bare category words; Chinese questions count inside. A second person verifies ratios; the decision-maker signs. Output `question-pool.csv` (question, source class, evidence link, location?, price?, shape, language).
 2. **Baseline runs** (if you have API access, run them; otherwise give the user this protocol): validate the ruler with a question known to be cited; coarse screen 30 × 1 × 2 engines; full rounds on battlefield + hold piles × 5 rounds × 2 engines; the same again 3 times in one week for the noise band (max − min, floor ±1 seat); brand six questions × 3 rounds × 2 engines = 36 runs.
@@ -129,7 +129,7 @@ Outputs: `question-pool.csv` (signed), `probe_<month>/` raw answers, `noise-band
 
 ## Step 4 · Pick targets (选点)
 
-Goal: aim at buyers whose wins pay, not at questions that are easy. Details: [measurement.md §5](references/measurement.md).
+Goal: aim at buyers whose wins pay, not at questions that are easy. Details: [measurement.md §5](plugins/geo-playbook/skills/geo-playbook/references/measurement.md).
 
 - Group questions by **buyer type**; rank by annual opportunity value = price × margin × monthly capacity × 12 (ranking only; never a forecast).
 - Per candidate: gate 1 (does the answer name any business?), gate 2 (≥4 reachable URLs in this intent's own top 10, across ≥2 classes), gate 3 (can the business serve and profit from these buyers?).
@@ -141,7 +141,7 @@ Output: `season-list.csv` (intent, buyer type, value, four-state actions, accept
 
 ## Step 5 · Write pages by page type (按页型写页)
 
-Goal: pages that AI can copy a sentence from. Details: [page-types.md](references/page-types.md), gates in [audit-checklist.md §3](references/audit-checklist.md), side rules in [sides-and-compliance.md](references/sides-and-compliance.md).
+Goal: pages that AI can copy a sentence from. Details: [page-types.md](plugins/geo-playbook/skills/geo-playbook/references/page-types.md), gates in [audit-checklist.md §3](plugins/geo-playbook/skills/geo-playbook/references/audit-checklist.md), side rules in [sides-and-compliance.md](plugins/geo-playbook/skills/geo-playbook/references/sides-and-compliance.md).
 
 - **The first page for every buyer type is the all-products price guide (pt02)**, English and Chinese together. The second page follows the three-state list: list/directory sources dominate → no second page, go off-site; own-site sources dominate → a selection or comparison page; already-present sources dominate → update letters + a landing page.
 - One page per intent cluster (3–6 adjacent intents); improve old pages before creating new ones.
@@ -167,7 +167,7 @@ Outputs: citation-slot table (one row per URL: state, date, basis, judge, dispos
 
 ## Step 7 · Monthly retest (每月复测)
 
-Goal: decide next month's three actions. Details: [measurement.md §6–9](references/measurement.md).
+Goal: decide next month's three actions. Details: [measurement.md §6–9](plugins/geo-playbook/skills/geo-playbook/references/measurement.md).
 
 - Same pool, engines and passes; 3 extra runs in the same week; count seats with total names; X/20 and cited Y/20; 36 brand-six runs read by a human; search stored answers for each page's unique fact strings; site health (four identities, snippet switches).
 - Write "increased" only after four gates: past month 2, samples ≥80%, above the noise band, two months in the same direction.
