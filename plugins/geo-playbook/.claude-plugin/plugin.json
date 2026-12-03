@@ -18,6 +18,10 @@
     "ai-overviews",
     "seo",
     "compliance",
-    "singapore"
-  ]
+    "marketing"
+  ],
+  "privacyPolicyUrl": "https://canlah.ai/privacy/",
+  "supportUrl": "https://canlah.ai/contact/",
+  "documentationUrl": "https://canlah.ai/playbook/",
+  "termsOfServiceUrl": "https://canlah.ai/terms/"
 }
