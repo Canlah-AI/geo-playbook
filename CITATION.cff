@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use the GEO Playbook, please cite it as below."
 type: software
 title: "GEO Playbook v1.0: A Measured Method for Getting Cited in ChatGPT and Google AI Mode Answers (Singapore)"
-version: "1.0"
-date-released: "2026-09-28"
+version: "1.1"
+date-released: "2026-12-04"
 doi: "10.5281/zenodo.23005022"
 authors:
   - family-names: Pang

@@ -6,6 +6,8 @@
 
 <h3 align="center">The agent skill for getting a business named in ChatGPT and Google AI answers.<br>Built on 110 measured buyer questions. Every rule shows its evidence.</h3>
 
+<p align="center"><code>npx skills add Canlah-AI/geo-playbook</code></p>
+
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/content-CC%20BY%204.0-2563EB" alt="Content license: CC BY 4.0"></a>
   <a href="LICENSE-CODE"><img src="https://img.shields.io/badge/code-MIT-2563EB" alt="Code license: MIT"></a>
@@ -62,6 +64,12 @@ Most GEO advice is a checklist with no sample sizes. We measured first, on 110 b
 Method: ChatGPT through the OpenAI API (`gpt-5.5` with web search, Singapore location); Google AI Mode through a third-party SERP API; both rounds run on 23 September 2026. API results, not the consumer app. Every number above can be recounted from the [open dataset](https://github.com/Canlah-AI/ai-citations-sg-2026).
 
 ## 30-second start
+
+**Any agent** (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and others), with the [skills CLI](https://skills.sh/docs/cli):
+
+```
+npx skills add Canlah-AI/geo-playbook
+```
 
 **Claude Code**, as a plugin:
 
@@ -182,7 +190,7 @@ LICENSE-CODE                 MIT (code in tools/)
 }
 ```
 
-Attribution for reuse under CC BY 4.0: *GEO Playbook by Canlah AI, https://canlah.ai/zh/playbook/*
+Attribution for reuse under CC BY 4.0: *GEO Playbook by Canlah AI, https://canlah.ai/playbook/*
 
 **Star this repo** if it saves your team a round of guesswork. Stars are how other marketers and agent builders find a GEO method that shows its sample sizes.
 
