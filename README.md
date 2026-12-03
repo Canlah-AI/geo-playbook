@@ -88,8 +88,8 @@ Other ways in:
 
 | You use | Do this |
 |---|---|
-| Claude Code, as a personal skill | `git clone https://github.com/Canlah-AI/geo-playbook ~/.claude/skills/geo-playbook` (copying only `SKILL.md` and `references/` also works) |
-| Codex, Cursor, OpenClaw or any agent that reads `AGENTS.md` | Copy [`AGENTS.md`](AGENTS.md) and `references/` into your project root, or add this repo as a submodule. Same instructions as `SKILL.md`, nothing Claude-specific |
+| Claude Code, as a personal skill | copy the folder `plugins/geo-playbook/skills/geo-playbook/` (it holds `SKILL.md` and `references/`) to `~/.claude/skills/geo-playbook` |
+| Codex, Cursor, OpenClaw or any agent that reads `AGENTS.md` | Copy [`AGENTS.md`](AGENTS.md) and `plugins/geo-playbook/skills/geo-playbook/references/` (as `references/`) into your project root, or add this repo as a submodule. Same instructions as `SKILL.md`, nothing Claude-specific |
 | The skills CLI | `npx skills add Canlah-AI/geo-playbook` |
 
 The skill loads on requests like "audit my site for ChatGPT visibility", "why does AI get our prices wrong", "write a price guide page AI will quote" or "we're a dental clinic, what can we publish?".
@@ -158,16 +158,19 @@ Full account, with the book section behind each point: [`CREDITS.md`](CREDITS.md
 ## What's in this repository
 
 ```
-SKILL.md                     Claude Code skill: the operating guide for agents
+plugins/geo-playbook/        the Claude plugin (as listed in the Claude directory)
+  .claude-plugin/plugin.json plugin manifest and icon
+  skills/geo-playbook/
+    SKILL.md                 Claude Code skill: the operating guide for agents
+    references/
+      sides-and-compliance.md  three sides, six switches, three labels, sign-off rules
+      page-types.md            46 page types: intent, engine, block order, what AI copies
+      audit-checklist.md       five door gates, identity checks, per-page gates
+      measurement.md           three numbers, noise band, baseline, monthly routine
+      myths.md                 five things sold as GEO, and what to do instead
 AGENTS.md                    the same guide for any agent that reads AGENTS.md
-references/
-  sides-and-compliance.md    three sides, six switches, three labels, sign-off rules
-  page-types.md              46 page types: intent, engine, block order, what AI copies
-  audit-checklist.md         five door gates, identity checks, per-page gates
-  measurement.md             three numbers, noise band, baseline, monthly routine
-  myths.md                   five things sold as GEO, and what to do instead
 tools/                       build scripts for the book and site (MIT)
-.claude-plugin/              plugin and marketplace manifests
+.claude-plugin/              marketplace manifest (points to plugins/geo-playbook)
 CITATION.cff                 citation metadata (GitHub's "Cite this repository" button)
 CREDITS.md                   what we borrowed, how we differ, what we have not done
 LICENSE                      CC BY 4.0 (content)
@@ -227,7 +230,7 @@ Questions or help with a first round: admin@canlah.ai
 /plugin install geo-playbook@canlah-ai
 ```
 
-装好后直接说：「帮我体检 https://你的网站 在 ChatGPT 和 Google AI 里的可见度，只读，先别改任何东西」。用 Codex、Cursor、OpenClaw 的，把 [`AGENTS.md`](AGENTS.md) 和 `references/` 复制到项目根目录即可。
+装好后直接说：「帮我体检 https://你的网站 在 ChatGPT 和 Google AI 里的可见度，只读，先别改任何东西」。用 Codex、Cursor、OpenClaw 的，把 [`AGENTS.md`](AGENTS.md) 和 `plugins/geo-playbook/skills/geo-playbook/references/`（放成 `references/`）复制到项目根目录即可。
 
 **完整版在官网**：[中文完整版](https://canlah.ai/zh/playbook/?utm_source=github&utm_medium=community&utm_campaign=wk1019&utm_content=geo-playbook-readme)（通用版 9 章正文 + 4 个附录，PDF 362 页；另有牙科医美版 130 页、律所版 235 页、12 页轻量版）。测法：ChatGPT 走 OpenAI 接口（gpt-5.5 开网页搜索、定位新加坡），Google AI 模式走第三方 SERP 接口，2026 年 9 月 23 日跑完两轮；数据全部公开在 [ai-citations-sg-2026](https://github.com/Canlah-AI/ai-citations-sg-2026)。
 

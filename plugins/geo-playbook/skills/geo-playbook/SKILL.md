@@ -6,7 +6,7 @@ metadata:
   homepage: https://canlah.ai/playbook/
   quick-guide-zh: https://canlah.ai/zh/playbook/
   repository: https://github.com/Canlah-AI/geo-playbook
-  version: 1.1.0
+  version: 1.2.0
 ---
 
 # GEO Playbook · agent operating guide
