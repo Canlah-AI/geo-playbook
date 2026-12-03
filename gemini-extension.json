@@ -1,0 +1,6 @@
+{
+  "name": "geo-playbook",
+  "version": "1.2.0",
+  "description": "Get a business named in ChatGPT and Google AI answers: crawler access, entity identity, a frozen question pool and baseline, 46 cited page types, compliant copy, off-site work and monthly retests. Built on 110 measured buyer questions. By Canlah AI.",
+  "contextFileName": "GEMINI.md"
+}

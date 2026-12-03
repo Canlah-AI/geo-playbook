@@ -89,6 +89,7 @@ Other ways in:
 | You use | Do this |
 |---|---|
 | Claude Code, as a personal skill | copy the folder `plugins/geo-playbook/skills/geo-playbook/` (it holds `SKILL.md` and `references/`) to `~/.claude/skills/geo-playbook` |
+| Gemini CLI | `gemini extensions install https://github.com/Canlah-AI/geo-playbook` |
 | Codex, Cursor, OpenClaw or any agent that reads `AGENTS.md` | Copy [`AGENTS.md`](AGENTS.md) and `plugins/geo-playbook/skills/geo-playbook/references/` (as `references/`) into your project root, or add this repo as a submodule. Same instructions as `SKILL.md`, nothing Claude-specific |
 | The skills CLI | `npx skills add Canlah-AI/geo-playbook` |
 
