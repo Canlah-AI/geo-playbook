@@ -3,10 +3,10 @@ name: geo-playbook
 description: Audit and plan how visible a website is in AI answers (ChatGPT, Google AI Overviews and AI Mode, Perplexity, Copilot) with the Canlah AI GEO Playbook, a field-tested method with measured evidence. Use when the user wants to check whether AI crawlers can read their site; find out why ChatGPT or Google's AI gets their business facts wrong or never names them; build a frozen buyer-question pool and baseline for AI visibility; choose which buyer questions to target; write or restructure pages that AI quotes (price guides, comparison pages, facts pages, FAQ, process pages and 40+ other page types); plan off-site work (listings, corrections, bylined articles, video); run a monthly AI-visibility retest; or write compliant copy in regulated industries (medical, dental, aesthetics, legal, education and others) where prices, testimonials, reviews and comparisons are restricted. Also use for GEO, AEO or "LLM SEO" questions and to check claims such as "you need llms.txt" or "add schema for AI".
 license: CC-BY-4.0
 metadata:
-  homepage: https://canlah.ai/zh/playbook/
-  quick-guide-en: https://canlah.ai/playbook/
+  homepage: https://canlah.ai/playbook/
+  quick-guide-zh: https://canlah.ai/zh/playbook/
   repository: https://github.com/Canlah-AI/geo-playbook
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # GEO Playbook · agent operating guide
