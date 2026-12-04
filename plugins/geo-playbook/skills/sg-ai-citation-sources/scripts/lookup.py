@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Canlah AI
 """Find the measured questions closest to a user's buyer question and list
 what ChatGPT and Google AI Mode cited for them.
 
@@ -20,15 +22,16 @@ Usage:
     --top     how many questions to print (default 5)
 
 DATA_DIR is a local copy of the dataset; without it, the files are downloaded
-from the published GitHub repository at the commit pinned in stats.py.
+once from the published GitHub repository at the commit pinned in stats.py
+and reused from the cache folder on later runs.
 
 Each measured question was asked once in the official runs. What one answer
 cited is a sample, not a ranking: when the same question was asked again
-minutes later, 53 of 222 cited URLs repeated (see stats.json,
-repeat_ask_stability_r2). Read the site-type mix, not the order of the URLs.
+minutes later, only 53 of 222 distinct cited URLs appeared in both asks (see
+stats.json, repeat_ask_stability_r2). Read the site-type mix, not the order of the URLs.
 
-Python 3 standard library only. Code licence: MIT (LICENSE-CODE at the
-repository root).
+Python 3 standard library only. Code licence: MIT (see LICENSE-CODE in this
+folder).
 """
 import importlib.util
 import os
@@ -73,6 +76,10 @@ def main(argv):
     if industry not in S.INDUSTRIES:
         sys.stderr.write("--industry must be one of: %s\n" % ", ".join(S.INDUSTRIES))
         return 2
+    known_types = sorted(set(S.R1_TAG_EN.values()) | set(S.R2_FAMILY_EN.values()))
+    if qtype is not None and qtype not in known_types:
+        sys.stderr.write("--type must be one of: %s\n" % ", ".join(known_types))
+        return 2
 
     data_dir, _ = S.fetch(pos[0] if pos else None)
     queries = S.read_csv(os.path.join(data_dir, "queries.csv"))
@@ -98,13 +105,17 @@ def main(argv):
             if engine not in q["engines_run"].split(";"):
                 print("  %s: not measured for this question" % ENGINE_LABEL[engine])
                 continue
+            status = q["chatgpt_status"] if engine == "chatgpt" else q["ai_mode_status"]
+            if S.call_failed(status):
+                print("  %s: call failed (%s), so not measured; not the same as no citations"
+                      % (ENGINE_LABEL[engine], status))
+                continue
             rows = sorted((c for c in cites if c["query_id"] == q["query_id"] and c["engine"] == engine),
                           key=lambda c: int(c["position"]))
             leg = "%s_%s" % (q["round"], engine)
             mix.setdefault(leg, Counter()).update(c["site_type"] for c in rows)
             if not rows:
-                status = q["chatgpt_status"] if engine == "chatgpt" else q["ai_mode_status"]
-                print("  %s: no citations (status: %s)" % (ENGINE_LABEL[engine], status))
+                print("  %s: answered with no citations" % ENGINE_LABEL[engine])
                 continue
             print("  %s: %d citations" % (ENGINE_LABEL[engine], len(rows)))
             for c in rows:
@@ -117,6 +128,8 @@ def main(argv):
         total = sum(mix[leg].values())
         parts = ", ".join("%s %d/%d" % (t, mix[leg][t], total) for t in S.SITE_TYPES if mix[leg][t])
         print("  %s: %s" % (leg, parts or "no citations"))
+    if not mix:
+        print("  none: every call for these questions failed")
     print("\nSource: Pang, H. (2026), Singapore GEO Citation Probes, September 2026, Canlah AI. "
           "CC BY 4.0, https://doi.org/10.5281/zenodo.23005020")
     return 0

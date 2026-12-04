@@ -90,7 +90,7 @@ Other ways in:
 |---|---|
 | Claude Code, as a personal skill | copy the folder `plugins/geo-playbook/skills/geo-playbook/` (it holds `SKILL.md` and `references/`) to `~/.claude/skills/geo-playbook`; for the second skill, copy `plugins/geo-playbook/skills/sg-ai-citation-sources/` to `~/.claude/skills/sg-ai-citation-sources` |
 | Gemini CLI | `gemini extensions install https://github.com/Canlah-AI/geo-playbook` |
-| Codex, Cursor, OpenClaw or any agent that reads `AGENTS.md` | Copy [`AGENTS.md`](AGENTS.md) and `plugins/geo-playbook/skills/geo-playbook/references/` (as `references/`) into your project root, or add this repo as a submodule. Same instructions as `SKILL.md`, nothing Claude-specific |
+| Codex, Cursor, OpenClaw or any agent that reads `AGENTS.md` | Copy [`AGENTS.md`](AGENTS.md) and `plugins/geo-playbook/skills/geo-playbook/references/` (as `references/`) into your project root, or add this repo as a submodule. Same instructions as `SKILL.md`, nothing Claude-specific. For the Singapore citation-source lookup, also copy `plugins/geo-playbook/skills/sg-ai-citation-sources/` and point your agent at its `SKILL.md` |
 | The skills CLI | `npx skills add Canlah-AI/geo-playbook` |
 
 The skill loads on requests like "audit my site for ChatGPT visibility", "why does AI get our prices wrong", "write a price guide page AI will quote" or "we're a dental clinic, what can we publish?".
@@ -240,6 +240,8 @@ Questions or help with a first round: admin@canlah.ai
 ```
 
 装好后直接说：「帮我体检 https://你的网站 在 ChatGPT 和 Google AI 里的可见度，只读，先别改任何东西」。用 Codex、Cursor、OpenClaw 的，把 [`AGENTS.md`](AGENTS.md) 和 `plugins/geo-playbook/skills/geo-playbook/references/`（放成 `references/`）复制到项目根目录即可。
+
+同一个插件里还有第二个 skill **`sg-ai-citation-sources`**：给一个新加坡行业和一句买家问题，查公开数据集里 ChatGPT 和 Google AI 模式引用了哪几类来源（政府和公共机构、商家网站、第三方媒体和目录、论坛和视频、Google 自家卡片），再据此列出该在自己网站上发什么页、该去哪些站登记或更正。附带的脚本能从数据集重算每一个数字。不用 Claude Code 的，把 `plugins/geo-playbook/skills/sg-ai-citation-sources/` 整个文件夹复制过去即可。
 
 **完整版在官网**：[中文完整版](https://canlah.ai/zh/playbook/?utm_source=github&utm_medium=community&utm_campaign=wk1019&utm_content=geo-playbook-readme)（通用版 9 章正文 + 4 个附录，PDF 362 页；另有牙科医美版 130 页、律所版 235 页、12 页轻量版）。测法：ChatGPT 走 OpenAI 接口（gpt-5.5 开网页搜索、定位新加坡），Google AI 模式走第三方 SERP 接口，2026 年 9 月 23 日跑完两轮；数据全部公开在 [ai-citations-sg-2026](https://github.com/Canlah-AI/ai-citations-sg-2026)。
 

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Canlah AI
 """Recount every number the sg-ai-citation-sources skill cites.
 
 Source data: "Singapore GEO Citation Probes, September 2026 (ChatGPT and
@@ -11,8 +13,10 @@ Usage:
 
 DATA_DIR is a local copy of the dataset (the folder that holds queries.csv,
 citations.csv, page_types.csv, page_annotations.csv, chatgpt_answers.jsonl).
-Without it, the five files are downloaded from the published GitHub
-repository at a pinned commit. Output is JSON on stdout (or to --out).
+Without it, the five files are downloaded once from the published GitHub
+repository at a pinned commit and kept in a cache folder
+($XDG_CACHE_HOME or ~/.cache, then ai-citations-sg-2026/<commit>), which
+later runs reuse. Output is JSON on stdout (or to --out).
 
 Python 3 standard library only. The output is deterministic: run it twice on
 the same files and you get the same JSON.
@@ -22,11 +26,10 @@ dataset's own unit). Headline numbers use only rows with official == "yes".
 Round 1 (60 questions, ChatGPT + Google AI Mode) and round 2 (50 different
 questions, ChatGPT only) are reported side by side, never added together.
 
-Code licence: MIT (see LICENSE-CODE at the repository root).
+Code licence: MIT (see LICENSE-CODE in this folder).
 """
 import csv
 import hashlib
-import io
 import json
 import os
 import sys
@@ -34,7 +37,7 @@ import tempfile
 import urllib.request
 from collections import Counter, defaultdict
 
-SCRIPT_VERSION = "1.0.0"
+SCRIPT_VERSION = "1.1.0"
 DATASET = {
     "title": "Singapore GEO Citation Probes, September 2026 (ChatGPT and Google AI Mode)",
     "version": "1.0",
@@ -49,6 +52,16 @@ PINNED_COMMIT = "4aa62e9028cdeccb3900425fb0767eb638d7e2fd"
 RAW_BASE = "https://raw.githubusercontent.com/Canlah-AI/ai-citations-sg-2026/%s/" % PINNED_COMMIT
 FILES = ["queries.csv", "citations.csv", "page_types.csv",
          "page_annotations.csv", "chatgpt_answers.jsonl"]
+
+# Call statuses. "ok" and "ok_no_citations" returned an answer; "error" and
+# "rate_limited" are failed calls that returned nothing; "not_run_*" means the
+# engine was not asked (Google AI Mode in round 2).
+ANSWERED = ("ok", "ok_no_citations")
+
+
+def call_failed(status):
+    return status not in ANSWERED and not status.startswith("not_run")
+
 
 # A share whose denominator is below this is flagged "small_sample": true.
 SMALL_N = 30
@@ -107,16 +120,28 @@ TEARDOWN_TYPE_EN = {
 
 
 # ----------------------------------------------------------------- loading
+def cache_dir():
+    base = os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache")
+    return os.path.join(base, "ai-citations-sg-2026", PINNED_COMMIT)
+
+
 def fetch(data_dir):
+    """Return (folder holding the five files, description of where they came from)."""
     if data_dir:
         return data_dir, "local"
-    tmp = tempfile.mkdtemp(prefix="ai-citations-sg-2026-")
+    folder = cache_dir()
+    os.makedirs(folder, exist_ok=True)
     for name in FILES:
+        target = os.path.join(folder, name)
+        if os.path.exists(target):
+            continue
         with urllib.request.urlopen(RAW_BASE + name, timeout=60) as r:
             data = r.read()
-        with open(os.path.join(tmp, name), "wb") as f:
+        fd, part = tempfile.mkstemp(dir=folder, prefix=name + ".")
+        with os.fdopen(fd, "wb") as f:
             f.write(data)
-    return tmp, "downloaded from " + RAW_BASE
+        os.replace(part, target)
+    return folder, "downloaded from " + RAW_BASE
 
 
 def sha256(path):
@@ -221,7 +246,23 @@ def main(argv):
 
     # -------------------------------------------------- collection facts
     probed = Counter((q["round"], q["probed_at"]) for q in queries)
-    receipts = Counter(a.get("model_receipt") or "not stored" for a in answers if a.get("official"))
+    receipts = Counter(a.get("model_receipt") or "not stored" for a in answers
+                       if a.get("official") and a.get("status") in ANSWERED)
+    failed = []
+    for a in answers:
+        if a.get("official") and call_failed(a.get("status", "")):
+            failed.append({"query_id": a["query_id"], "engine": "chatgpt", "status": a["status"],
+                           "error": a.get("error")})
+    for q in queries:
+        if call_failed(q["ai_mode_status"]):
+            failed.append({"query_id": q["query_id"], "engine": "google_ai_mode",
+                           "status": q["ai_mode_status"], "error": None})
+    failed.sort(key=lambda x: (x["engine"], x["query_id"]))
+    calls = {}
+    for engine, col in (("chatgpt", "chatgpt_status"), ("google_ai_mode", "ai_mode_status")):
+        st = [q[col] for q in queries if not q[col].startswith("not_run")]
+        calls[engine] = {"made": len(st), "answered": sum(1 for x in st if x in ANSWERED),
+                         "failed": sum(1 for x in st if call_failed(x))}
     locs = Counter(json.dumps(a.get("user_location"), sort_keys=True) for a in answers)
     out["collection"] = {
         "probed_at": [{"round": r, "probed_at": t, "questions": n} for (r, t), n in sorted(probed.items())],
@@ -229,7 +270,10 @@ def main(argv):
             "chatgpt": "OpenAI Responses API, model gpt-5.5 with the web_search tool, approximate location Singapore (rounds 1 and 2)",
             "google_ai_mode": "Google AI Mode through a third-party SERP API, gl=sg, hl=en (round 1 only)",
         },
-        "chatgpt_model_receipts_official": dict(sorted(receipts.items())),
+        "chatgpt_model_receipts_answered_official_calls": dict(sorted(receipts.items())),
+        "official_calls": calls,
+        "failed_calls": failed,
+        "failed_calls_note": "A failed call (connection error, timeout, rate limit) returned no answer. It is left out of every denominator below: it is 'not measured', not 'answered without citations'.",
         "chatgpt_user_locations": {k: v for k, v in sorted(locs.items())},
         "questions": {
             "total": len(queries),
@@ -241,21 +285,29 @@ def main(argv):
     }
 
     # -------------------------------------------------- overview per leg
-    def answer_count(run, engine):
-        status_col = "chatgpt_status" if engine == "chatgpt" else "ai_mode_status"
-        qs = [q for q in queries if q["round"] == run]
-        st = Counter(q[status_col] for q in qs)
-        return len(qs), st
+    def status_col(engine):
+        return "chatgpt_status" if engine == "chatgpt" else "ai_mode_status"
+
+    def answered(q, engine):
+        return q[status_col(engine)] in ANSWERED
+
+    LEG_RUN = {"r1_chatgpt": ("r1", "chatgpt"), "r1_google_ai_mode": ("r1", "google_ai_mode"),
+               "r2_chatgpt": ("r2", "chatgpt")}
 
     overview = {}
     for leg, rows in legs.items():
-        run, engine = ("r1", "chatgpt") if leg == "r1_chatgpt" else (("r1", "google_ai_mode") if leg == "r1_google_ai_mode" else ("r2", "chatgpt"))
-        nq, st = answer_count(run, engine)
+        run, engine = LEG_RUN[leg]
+        qs = [q for q in queries if q["round"] == run]
+        ans = [q for q in qs if answered(q, engine)]
         with_cit = len({r["query_id"] for r in rows})
         overview[leg] = {
-            "questions": nq,
-            "status": dict(sorted(st.items())),
-            "answers_with_citations": share(with_cit, nq),
+            "questions": len(qs),
+            "status": dict(sorted(Counter(q[status_col(engine)] for q in qs).items())),
+            "answered": len(ans),
+            "failed_calls": sorted(q["query_id"] for q in qs if call_failed(q[status_col(engine)])),
+            "answered_without_citations": sorted(q["query_id"] for q in qs if q[status_col(engine)] == "ok_no_citations"),
+            "answered_by_industry": {ind: sum(1 for q in ans if q["industry"] == ind) for ind in INDUSTRIES},
+            "answers_with_citations": share(with_cit, len(ans)),
             "citations": len(rows),
             "distinct_urls": len({r["url"] for r in rows}),
             "distinct_reg_domains": len({r["reg_domain"] for r in rows}),
@@ -287,9 +339,17 @@ def main(argv):
         by_type["r1"][t] = {
             "questions": len(qs),
             "industries": dict(sorted(Counter(Q[x]["industry"] for x in qs).items())),
-            "chatgpt": type_mix([r for r in r1g if r["query_id"] in qs]),
-            "google_ai_mode": type_mix([r for r in r1a if r["query_id"] in qs]),
         }
+        for engine, rows_e in (("chatgpt", r1g), ("google_ai_mode", r1a)):
+            rr = [r for r in rows_e if r["query_id"] in qs]
+            by_type["r1"][t][engine] = dict(
+                type_mix(rr),
+                answered_questions=sum(1 for x in qs if answered(Q[x], engine)),
+                citations_by_industry={ind: sum(1 for r in rr if Q[r["query_id"]]["industry"] == ind)
+                                       for ind in INDUSTRIES},
+                ugc_social_by_industry={ind: sum(1 for r in rr if Q[r["query_id"]]["industry"] == ind
+                                                 and r["site_type"] == "ugc_social") for ind in INDUSTRIES},
+            )
     fam_q = defaultdict(set)
     for q in queries:
         if q["round"] == "r2":
@@ -298,6 +358,8 @@ def main(argv):
         qs = fam_q[f]
         rows = [r for r in r2g if r["query_id"] in qs]
         by_type["r2_chatgpt"][f] = dict(type_mix(rows), questions_in_family=len(qs),
+                                        questions_answered=sum(1 for x in qs if answered(Q[x], "chatgpt")),
+                                        failed_calls=sorted(x for x in qs if call_failed(Q[x]["chatgpt_status"])),
                                         question_ids=sorted(qs))
     out["site_type_mix_by_question_type"] = by_type
 
@@ -306,6 +368,34 @@ def main(argv):
     for leg, rows in legs.items():
         lang[leg] = {l: type_mix([r for r in rows if Q[r["query_id"]]["language"] == l]) for l in ("en", "zh")}
     out["site_type_mix_by_language"] = lang
+
+    # Like for like: the Chinese questions are not spread evenly, so compare
+    # them with English questions from the same industries (round 1) or the
+    # same question families (round 2).
+    zh_ind = sorted({q["industry"] for q in queries if q["round"] == "r1" and q["language"] == "zh"})
+    zh_fam = sorted({R2_FAMILY_EN.get(q["intent_family"], q["intent_family"])
+                     for q in queries if q["round"] == "r2" and q["language"] == "zh"})
+    fam_of = lambda qid: R2_FAMILY_EN.get(Q[qid]["intent_family"], Q[qid]["intent_family"])
+    lfl = {"note": "Round 1 Chinese questions come only from the industries listed; round 2 Chinese questions only from the question families listed. English questions are restricted to the same industries or families.",
+           "r1_industries_with_chinese_questions": zh_ind,
+           "r2_families_with_chinese_questions": zh_fam}
+    for leg, rows in legs.items():
+        if leg.startswith("r1"):
+            keep = [r for r in rows if Q[r["query_id"]]["industry"] in zh_ind]
+        else:
+            keep = [r for r in rows if fam_of(r["query_id"]) in zh_fam]
+        lfl[leg] = {l: type_mix([r for r in keep if Q[r["query_id"]]["language"] == l]) for l in ("en", "zh")}
+    out["site_type_mix_by_language_like_for_like"] = lfl
+
+    # Government-class domains outside Singapore (for example US regulators).
+    foreign = {}
+    for leg, rows in legs.items():
+        g = [r for r in rows if r["site_type"] == "government" and not r["reg_domain"].endswith(".sg")]
+        foreign[leg] = {"citations": len(g),
+                        "by_reg_domain": dict(sorted(Counter(r["reg_domain"] for r in g).items(), key=lambda kv: (-kv[1], kv[0])))}
+    foreign["all_legs_citations"] = sum(v["citations"] for v in foreign.values())
+    foreign["note"] = "The dataset's 'government' class includes non-Singapore government domains such as fda.gov. These are counted inside every government share in this file."
+    out["government_domains_outside_singapore"] = foreign
 
     # -------------------------------------------------- engine overlap (r1)
     def overlap(industry=None):
@@ -407,7 +497,8 @@ def main(argv):
     # -------------------------------------------------- repeat-ask stability
     rerun = [c for c in cites_all if c["run_id"] == "r2_rerun"]
     rq = sorted({q["query_id"] for q in queries if q["round"] == "r2" and q["industry"] in ("dental_aesthetics", "b2b_saas", "ecommerce")})
-    su = uu = sd = ud = ident = 0
+    su = uu = sd = ud = ident = either = both_cited = 0
+    ident_sizes = []
     per_ind = defaultdict(lambda: [0, 0, 0, 0])
     gov_a = gov_b = n_a = n_b = 0
     for qid in rq:
@@ -416,8 +507,13 @@ def main(argv):
         ad = {r["reg_domain"] for r in r2g if r["query_id"] == qid}
         bd = {r["reg_domain"] for r in rerun if r["query_id"] == qid}
         su += len(a & b); uu += len(a | b); sd += len(ad & bd); ud += len(ad | bd)
+        if a or b:
+            either += 1
+        if a and b:
+            both_cited += 1
         if a == b and a:
             ident += 1
+            ident_sizes.append(len(a))
         pi = per_ind[Q[qid]["industry"]]
         pi[0] += len(a & b); pi[1] += len(a | b); pi[2] += len(ad & bd); pi[3] += len(ad | bd)
     ra = [r for r in r2g if r["query_id"] in rq]
@@ -426,7 +522,10 @@ def main(argv):
         "questions": len(rq),
         "urls_repeated": share(su, uu),
         "reg_domains_repeated": share(sd, ud),
-        "questions_with_identical_url_set": share(ident, len(rq)),
+        "questions_with_citations_in_either_ask": either,
+        "questions_with_citations_in_both_asks": both_cited,
+        "questions_with_identical_url_set": share(ident, either),
+        "identical_url_set_sizes": ident_sizes,
         "by_industry": {ind: {"urls_repeated": share(v[0], v[1]), "reg_domains_repeated": share(v[2], v[3])}
                         for ind, v in sorted(per_ind.items())},
         "site_type_mix_official_run": type_mix(ra),

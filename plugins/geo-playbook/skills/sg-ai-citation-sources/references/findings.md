@@ -1,10 +1,10 @@
 # Findings ledger · AI Citations SG 2026
 
-Every number used in `SKILL.md`, with the `stats.json` key it comes from. `scripts/check_numbers.py` recomputes each row from `stats.json` and fails if a value or a number in `SKILL.md` does not match. `scripts/stats.py` rebuilds `stats.json` from the dataset.
+Every number used in `SKILL.md`, with the `stats.json` key it comes from. `scripts/check_numbers.py` recomputes each row from `stats.json` and fails if a value does not match, or if an n/N, an n of N or a count with a percentage in `SKILL.md` or in the prose below is not in the ledger. Bare counts in the text (for example "YouTube 13") are not matched automatically; each has its own row here. `scripts/stats.py` rebuilds `stats.json` from the dataset.
 
 Data: Pang, H. (2026). *Singapore GEO Citation Probes, September 2026 (ChatGPT and Google AI Mode)*, v1.0. Canlah AI. CC BY 4.0. https://doi.org/10.5281/zenodo.23005020 · https://canlah.ai/data/ai-citations-sg-2026/
 
-Context for every row: Singapore; both rounds on 2026-09-23 (UTC+8); ChatGPT = OpenAI Responses API, `gpt-5.5` with web search, approximate location Singapore; Google AI Mode = third-party SERP API, `gl=sg`, round 1 only; one citation = one distinct URL in one answer, official runs only; R1 (60 questions) and R2 (50 different questions) are never added. *(small)* marks a denominator under 30 citations; subsets with fewer than 10 questions are also small even when the row carries no mark.
+Context for every row: Singapore; both rounds on 2026-09-23 (UTC+8); ChatGPT = OpenAI Responses API, `gpt-5.5` with web search, approximate location Singapore; Google AI Mode = third-party SERP API, `gl=sg`, round 1 only; one citation = one distinct URL in one answer, official runs only; 3 failed calls (R1-TUI-10 and R2-TUI-07 on ChatGPT, R1-TUI-03 on AI Mode) returned no answer and are left out of every denominator; R1 (60 questions) and R2 (50 different questions) are never added. *(small)* marks a denominator under 30 citations; subsets with fewer than 10 questions are also small even when the row carries no mark.
 
 Key paths are separated by `/`. A part written `[field=value]` picks the list item whose `field` equals `value`.
 
@@ -13,7 +13,7 @@ Key paths are separated by `/`. A part written `[field=value]` picks the list it
 Use these as the first read for one industry. Each line is a separate cut; do not combine them.
 
 **Dental and aesthetics** (12 R1, 10 R2 questions)
-- ChatGPT R1: government + public 38/50; `moh.gov.sg` cited in 7 of 12 questions. ChatGPT R2: 30/43.
+- ChatGPT R1: government + public 38/50; `moh.gov.sg` cited in 7 of 12 questions. ChatGPT R2: 30/43; `fda.gov` (US regulator) in 3 of 10.
 - AI Mode R1: commercial 39/52; price guide pages 16/52; Google cards 4/52.
 - Shared between engines, question by question: 6/96 URLs.
 
@@ -22,8 +22,8 @@ Use these as the first read for one industry. Each line is a separate cut; do no
 - AI Mode R1: government + public 15/52; commercial 36/52.
 - Shared between engines: 6/106 URLs.
 
-**Tuition** (12 R1, 10 R2)
-- ChatGPT R1: commercial 57/74; government + public 17/74. ChatGPT R2: government + public 26/44 (`moe.gov.sg` in 3 of 10).
+**Tuition** (12 R1, 10 R2; answered: 11 R1 ChatGPT, 11 R1 AI Mode, 9 R2 ChatGPT, because 3 calls failed)
+- ChatGPT R1: commercial 57/74; government + public 17/74. ChatGPT R2: government + public 26/44 (`moe.gov.sg` in 3 of 9 answered questions).
 - AI Mode R1: commercial 37/48; forum/social 5/48.
 - Shared between engines: 6/116 URLs.
 
@@ -42,9 +42,12 @@ Use these as the first read for one industry. Each line is a separate cut; do no
 
 | What | Value | `stats.json` key |
 |---|---|---|
-| ChatGPT model receipt gpt-5.5-2026-04-23, official calls | 108 | `collection/chatgpt_model_receipts_official/gpt-5.5-2026-04-23` |
-| ChatGPT official calls with no receipt stored | 2 | `collection/chatgpt_model_receipts_official/not stored` |
-| Receipt gpt-5.5-2026-04-23, of official calls (one per question) | 108 of 110 | `collection/chatgpt_model_receipts_official/gpt-5.5-2026-04-23` ; `collection/questions/total` |
+| ChatGPT model receipt gpt-5.5-2026-04-23, answered official calls | 108 | `collection/chatgpt_model_receipts_answered_official_calls/gpt-5.5-2026-04-23` |
+| Receipt gpt-5.5-2026-04-23, of answered official ChatGPT calls | 108 of 108 | `collection/chatgpt_model_receipts_answered_official_calls/gpt-5.5-2026-04-23` ; `collection/official_calls/chatgpt/answered` |
+| Official ChatGPT calls made | 110 | `collection/official_calls/chatgpt/made` |
+| Official ChatGPT calls failed (R1-TUI-10 connection error, R2-TUI-07 read timeout) | 2 | `collection/official_calls/chatgpt/failed` |
+| Official AI Mode calls made | 60 | `collection/official_calls/google_ai_mode/made` |
+| Official AI Mode calls failed (R1-TUI-03 rate-limited) | 1 | `collection/official_calls/google_ai_mode/failed` |
 | Questions, total | 110 | `collection/questions/total` |
 | R1 questions | 60 | `collection/questions/by_round/r1` |
 | R2 questions | 50 | `collection/questions/by_round/r2` |
@@ -53,11 +56,15 @@ Use these as the first read for one industry. Each line is a separate cut; do no
 | Questions per industry, R1 | 12 | `collection/questions/per_industry_per_round/r1` |
 | Questions per industry, R2 | 10 | `collection/questions/per_industry_per_round/r2` |
 | R1 ChatGPT citations | 307 | `overview/r1_chatgpt/citations` |
-| R1 ChatGPT answers with citations | 59/60 (98.3%) | `overview/r1_chatgpt/answers_with_citations` |
+| R1 ChatGPT answered calls with citations | 59/59 (100.0%) | `overview/r1_chatgpt/answers_with_citations` |
 | R1 AI Mode citations | 219 | `overview/r1_google_ai_mode/citations` |
-| R1 AI Mode answers with citations | 55/60 (91.7%) | `overview/r1_google_ai_mode/answers_with_citations` |
+| R1 AI Mode answered calls with citations | 55/59 (93.2%) | `overview/r1_google_ai_mode/answers_with_citations` |
 | R2 ChatGPT citations | 241 | `overview/r2_chatgpt/citations` |
-| R2 ChatGPT answers with citations | 47/50 (94.0%) | `overview/r2_chatgpt/answers_with_citations` |
+| R2 ChatGPT answered calls with citations | 47/49 (95.9%) | `overview/r2_chatgpt/answers_with_citations` |
+| Tuition, R1 ChatGPT, answered questions | 11 | `overview/r1_chatgpt/answered_by_industry/tuition_education` |
+| Tuition, R1 AI Mode, answered questions | 11 | `overview/r1_google_ai_mode/answered_by_industry/tuition_education` |
+| Tuition, R2 ChatGPT, answered questions | 9 | `overview/r2_chatgpt/answered_by_industry/tuition_education` |
+| Government-class citations on non-Singapore domains, three legs | 8 | `government_domains_outside_singapore/all_legs_citations` |
 | E-commerce questions with AI Mode citations (of 12) | 10 of 12 | `site_type_mix_by_industry/r1_google_ai_mode/ecommerce/questions` ; `collection/questions/per_industry_per_round/r1` |
 
 ## Ledger · 1. Engine overlap (R1)
@@ -161,6 +168,19 @@ Use these as the first read for one industry. Each line is a separate cut; do no
 | R1 eligibility_or_process, google_ai_mode, commercial_media_other | 23/46 (50.0%) | `site_type_mix_by_question_type/r1/eligibility_or_process/google_ai_mode/mix/commercial_media_other` |
 | R1 eligibility_or_process, google_ai_mode, ugc_social | 1/46 (2.2%) | `site_type_mix_by_question_type/r1/eligibility_or_process/google_ai_mode/mix/ugc_social` |
 | R1 eligibility_or_process, google_ai_mode, google_internal | 2/46 (4.3%) | `site_type_mix_by_question_type/r1/eligibility_or_process/google_ai_mode/mix/google_internal` |
+
+## Ledger · 3a (continued). R1 question types: answered questions, industries, small tags
+
+| What | Value | `stats.json` key |
+|---|---|---|
+| R1 best_list, AI Mode answered questions | 21 | `site_type_mix_by_question_type/r1/best_list/google_ai_mode/answered_questions` |
+| R1 comparison: B2B SaaS questions | 5 | `site_type_mix_by_question_type/r1/comparison/industries/b2b_saas` |
+| R1 comparison: dental questions | 4 | `site_type_mix_by_question_type/r1/comparison/industries/dental_aesthetics` |
+| R1 comparison: tuition questions | 1 | `site_type_mix_by_question_type/r1/comparison/industries/tuition_education` |
+| R1 comparison, AI Mode forum/social, B2B SaaS questions | 10 | `site_type_mix_by_question_type/r1/comparison/google_ai_mode/ugc_social_by_industry/b2b_saas` |
+| R1 comparison, AI Mode forum/social, e-commerce questions | 5 | `site_type_mix_by_question_type/r1/comparison/google_ai_mode/ugc_social_by_industry/ecommerce` |
+| R1 comparison, AI Mode forum/social, dental questions | 0 | `site_type_mix_by_question_type/r1/comparison/google_ai_mode/ugc_social_by_industry/dental_aesthetics` |
+| R1 comparison, AI Mode citations, tuition questions | 0 | `site_type_mix_by_question_type/r1/comparison/google_ai_mode/citations_by_industry/tuition_education` |
 | R1 best_list: tuition questions | 8 | `site_type_mix_by_question_type/r1/best_list/industries/tuition_education` |
 | R1 best_list: e-commerce questions | 8 | `site_type_mix_by_question_type/r1/best_list/industries/ecommerce` |
 | R1 eligibility_or_process: family law questions | 7 | `site_type_mix_by_question_type/r1/eligibility_or_process/industries/family_law` |
@@ -174,38 +194,47 @@ Use these as the first read for one industry. Each line is a separate cut; do no
 | What | Value | `stats.json` key |
 |---|---|---|
 | R2 definition: questions in type | 6 | `site_type_mix_by_question_type/r2_chatgpt/definition/questions_in_family` |
+| R2 definition: questions answered | 6 | `site_type_mix_by_question_type/r2_chatgpt/definition/questions_answered` |
 | R2 definition: questions with citations | 5 | `site_type_mix_by_question_type/r2_chatgpt/definition/questions` |
 | R2 definition, government + public | 17/18 (94.4%) *(small)* | `site_type_mix_by_question_type/r2_chatgpt/definition/mix/government_plus_public_nonprofit` |
 | R2 definition, commercial | 1/18 (5.6%) *(small)* | `site_type_mix_by_question_type/r2_chatgpt/definition/mix/commercial_media_other` |
 | R2 step_by_step: questions in type | 5 | `site_type_mix_by_question_type/r2_chatgpt/step_by_step/questions_in_family` |
+| R2 step_by_step: questions answered | 5 | `site_type_mix_by_question_type/r2_chatgpt/step_by_step/questions_answered` |
 | R2 step_by_step: questions with citations | 5 | `site_type_mix_by_question_type/r2_chatgpt/step_by_step/questions` |
 | R2 step_by_step, government + public | 34/36 (94.4%) | `site_type_mix_by_question_type/r2_chatgpt/step_by_step/mix/government_plus_public_nonprofit` |
 | R2 step_by_step, commercial | 2/36 (5.6%) | `site_type_mix_by_question_type/r2_chatgpt/step_by_step/mix/commercial_media_other` |
 | R2 checklist: questions in type | 5 | `site_type_mix_by_question_type/r2_chatgpt/checklist/questions_in_family` |
+| R2 checklist: questions answered | 5 | `site_type_mix_by_question_type/r2_chatgpt/checklist/questions_answered` |
 | R2 checklist: questions with citations | 4 | `site_type_mix_by_question_type/r2_chatgpt/checklist/questions` |
 | R2 checklist, government + public | 20/21 (95.2%) *(small)* | `site_type_mix_by_question_type/r2_chatgpt/checklist/mix/government_plus_public_nonprofit` |
 | R2 checklist, commercial | 1/21 (4.8%) *(small)* | `site_type_mix_by_question_type/r2_chatgpt/checklist/mix/commercial_media_other` |
 | R2 complete_guide: questions in type | 5 | `site_type_mix_by_question_type/r2_chatgpt/complete_guide/questions_in_family` |
+| R2 complete_guide: questions answered | 4 | `site_type_mix_by_question_type/r2_chatgpt/complete_guide/questions_answered` |
 | R2 complete_guide: questions with citations | 4 | `site_type_mix_by_question_type/r2_chatgpt/complete_guide/questions` |
 | R2 complete_guide, government + public | 29/35 (82.9%) | `site_type_mix_by_question_type/r2_chatgpt/complete_guide/mix/government_plus_public_nonprofit` |
 | R2 complete_guide, commercial | 6/35 (17.1%) | `site_type_mix_by_question_type/r2_chatgpt/complete_guide/mix/commercial_media_other` |
 | R2 rules_and_legality: questions in type | 8 | `site_type_mix_by_question_type/r2_chatgpt/rules_and_legality/questions_in_family` |
+| R2 rules_and_legality: questions answered | 8 | `site_type_mix_by_question_type/r2_chatgpt/rules_and_legality/questions_answered` |
 | R2 rules_and_legality: questions with citations | 8 | `site_type_mix_by_question_type/r2_chatgpt/rules_and_legality/questions` |
 | R2 rules_and_legality, government + public | 31/40 (77.5%) | `site_type_mix_by_question_type/r2_chatgpt/rules_and_legality/mix/government_plus_public_nonprofit` |
 | R2 rules_and_legality, commercial | 9/40 (22.5%) | `site_type_mix_by_question_type/r2_chatgpt/rules_and_legality/mix/commercial_media_other` |
 | R2 cost_for_my_case: questions in type | 5 | `site_type_mix_by_question_type/r2_chatgpt/cost_for_my_case/questions_in_family` |
+| R2 cost_for_my_case: questions answered | 5 | `site_type_mix_by_question_type/r2_chatgpt/cost_for_my_case/questions_answered` |
 | R2 cost_for_my_case: questions with citations | 5 | `site_type_mix_by_question_type/r2_chatgpt/cost_for_my_case/questions` |
 | R2 cost_for_my_case, government + public | 15/23 (65.2%) *(small)* | `site_type_mix_by_question_type/r2_chatgpt/cost_for_my_case/mix/government_plus_public_nonprofit` |
 | R2 cost_for_my_case, commercial | 8/23 (34.8%) *(small)* | `site_type_mix_by_question_type/r2_chatgpt/cost_for_my_case/mix/commercial_media_other` |
 | R2 statistic: questions in type | 5 | `site_type_mix_by_question_type/r2_chatgpt/statistic/questions_in_family` |
+| R2 statistic: questions answered | 5 | `site_type_mix_by_question_type/r2_chatgpt/statistic/questions_answered` |
 | R2 statistic: questions with citations | 5 | `site_type_mix_by_question_type/r2_chatgpt/statistic/questions` |
 | R2 statistic, government + public | 7/11 (63.6%) *(small)* | `site_type_mix_by_question_type/r2_chatgpt/statistic/mix/government_plus_public_nonprofit` |
 | R2 statistic, commercial | 3/11 (27.3%) *(small)* | `site_type_mix_by_question_type/r2_chatgpt/statistic/mix/commercial_media_other` |
 | R2 near_me: questions in type | 5 | `site_type_mix_by_question_type/r2_chatgpt/near_me/questions_in_family` |
+| R2 near_me: questions answered | 5 | `site_type_mix_by_question_type/r2_chatgpt/near_me/questions_answered` |
 | R2 near_me: questions with citations | 5 | `site_type_mix_by_question_type/r2_chatgpt/near_me/questions` |
 | R2 near_me, government + public | 2/30 (6.7%) | `site_type_mix_by_question_type/r2_chatgpt/near_me/mix/government_plus_public_nonprofit` |
 | R2 near_me, commercial | 28/30 (93.3%) | `site_type_mix_by_question_type/r2_chatgpt/near_me/mix/commercial_media_other` |
 | R2 is_x_good_review: questions in type | 6 | `site_type_mix_by_question_type/r2_chatgpt/is_x_good_review/questions_in_family` |
+| R2 is_x_good_review: questions answered | 6 | `site_type_mix_by_question_type/r2_chatgpt/is_x_good_review/questions_answered` |
 | R2 is_x_good_review: questions with citations | 6 | `site_type_mix_by_question_type/r2_chatgpt/is_x_good_review/questions` |
 | R2 is_x_good_review, government + public | 4/27 (14.8%) *(small)* | `site_type_mix_by_question_type/r2_chatgpt/is_x_good_review/mix/government_plus_public_nonprofit` |
 | R2 is_x_good_review, commercial | 21/27 (77.8%) *(small)* | `site_type_mix_by_question_type/r2_chatgpt/is_x_good_review/mix/commercial_media_other` |
@@ -252,9 +281,11 @@ Use these as the first read for one industry. Each line is a separate cut; do no
 | What | Value | `stats.json` key |
 |---|---|---|
 | Questions asked twice | 30 | `repeat_ask_stability_r2/questions` |
-| URLs repeated | 53/222 (23.9%) | `repeat_ask_stability_r2/urls_repeated` |
-| Domains repeated | 64/146 (43.8%) | `repeat_ask_stability_r2/reg_domains_repeated` |
-| Questions with identical URL set | 1/30 (3.3%) | `repeat_ask_stability_r2/questions_with_identical_url_set` |
+| Distinct URLs in both asks, of distinct URLs in either | 53/222 (23.9%) | `repeat_ask_stability_r2/urls_repeated` |
+| Domains in both asks, of domains in either | 64/146 (43.8%) | `repeat_ask_stability_r2/reg_domains_repeated` |
+| Questions with citations in either ask | 29 | `repeat_ask_stability_r2/questions_with_citations_in_either_ask` |
+| Of those, questions with an identical URL set | 1/29 (3.4%) *(small)* | `repeat_ask_stability_r2/questions_with_identical_url_set` |
+| Size of that identical URL set | 2 | `repeat_ask_stability_r2/identical_url_set_sizes/0` |
 | Government + public, official run | 83/138 (60.1%) | `repeat_ask_stability_r2/site_type_mix_official_run/mix/government_plus_public_nonprofit` |
 | Government + public, second ask | 80/137 (58.4%) | `repeat_ask_stability_r2/site_type_mix_second_ask/mix/government_plus_public_nonprofit` |
 
@@ -298,13 +329,14 @@ Use these as the first read for one industry. Each line is a separate cut; do no
 | r2_chatgpt, family_law: judiciary.gov.sg, questions citing it, of the industry's questions | 7 of 10 | `top_reg_domains_by_industry/legs/r2_chatgpt/family_law/[reg_domain=judiciary.gov.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r2` |
 | r1_chatgpt, family_law: ask.gov.sg, questions citing it, of the industry's questions | 5 of 12 | `top_reg_domains_by_industry/legs/r1_chatgpt/family_law/[reg_domain=ask.gov.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r1` |
 | r2_chatgpt, family_law: agc.gov.sg, questions citing it, of the industry's questions | 4 of 10 | `top_reg_domains_by_industry/legs/r2_chatgpt/family_law/[reg_domain=agc.gov.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r2` |
-| r2_chatgpt, tuition_education: moe.gov.sg, questions citing it, of the industry's questions | 3 of 10 | `top_reg_domains_by_industry/legs/r2_chatgpt/tuition_education/[reg_domain=moe.gov.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r2` |
-| r2_chatgpt, tuition_education: moe.edu.sg, questions citing it, of the industry's questions | 2 of 10 | `top_reg_domains_by_industry/legs/r2_chatgpt/tuition_education/[reg_domain=moe.edu.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r2` |
-| r2_chatgpt, tuition_education: seab.gov.sg, questions citing it, of the industry's questions | 2 of 10 | `top_reg_domains_by_industry/legs/r2_chatgpt/tuition_education/[reg_domain=seab.gov.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r2` |
+| r2_chatgpt, tuition_education: moe.gov.sg, questions citing it, of the industry's answered questions | 3 of 9 | `top_reg_domains_by_industry/legs/r2_chatgpt/tuition_education/[reg_domain=moe.gov.sg]/questions_citing` ; `overview/r2_chatgpt/answered_by_industry/tuition_education` |
+| r2_chatgpt, tuition_education: moe.edu.sg, questions citing it, of the industry's answered questions | 2 of 9 | `top_reg_domains_by_industry/legs/r2_chatgpt/tuition_education/[reg_domain=moe.edu.sg]/questions_citing` ; `overview/r2_chatgpt/answered_by_industry/tuition_education` |
+| r2_chatgpt, tuition_education: seab.gov.sg, questions citing it, of the industry's answered questions | 2 of 9 | `top_reg_domains_by_industry/legs/r2_chatgpt/tuition_education/[reg_domain=seab.gov.sg]/questions_citing` ; `overview/r2_chatgpt/answered_by_industry/tuition_education` |
 | r2_chatgpt, b2b_saas: iras.gov.sg, questions citing it, of the industry's questions | 5 of 10 | `top_reg_domains_by_industry/legs/r2_chatgpt/b2b_saas/[reg_domain=iras.gov.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r2` |
 | r2_chatgpt, b2b_saas: cpf.gov.sg, questions citing it, of the industry's questions | 3 of 10 | `top_reg_domains_by_industry/legs/r2_chatgpt/b2b_saas/[reg_domain=cpf.gov.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r2` |
 | r2_chatgpt, b2b_saas: mom.gov.sg, questions citing it, of the industry's questions | 2 of 10 | `top_reg_domains_by_industry/legs/r2_chatgpt/b2b_saas/[reg_domain=mom.gov.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r2` |
 | r2_chatgpt, b2b_saas: imda.gov.sg, questions citing it, of the industry's questions | 2 of 10 | `top_reg_domains_by_industry/legs/r2_chatgpt/b2b_saas/[reg_domain=imda.gov.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r2` |
+| r2_chatgpt, dental_aesthetics: fda.gov, questions citing it, of the industry's questions | 3 of 10 | `top_reg_domains_by_industry/legs/r2_chatgpt/dental_aesthetics/[reg_domain=fda.gov]/questions_citing` ; `collection/questions/per_industry_per_round/r2` |
 | r1_chatgpt, ecommerce: nea.gov.sg, questions citing it, of the industry's questions | 3 of 12 | `top_reg_domains_by_industry/legs/r1_chatgpt/ecommerce/[reg_domain=nea.gov.sg]/questions_citing` ; `collection/questions/per_industry_per_round/r1` |
 | r1_chatgpt, family_law: doylesguide.com, questions citing it, of the industry's questions | 1 of 12 | `top_reg_domains_by_industry/legs/r1_chatgpt/family_law/[reg_domain=doylesguide.com]/questions_citing` ; `collection/questions/per_industry_per_round/r1` |
 | r1_chatgpt, family_law: chambers.com, questions citing it, of the industry's questions | 1 of 12 | `top_reg_domains_by_industry/legs/r1_chatgpt/family_law/[reg_domain=chambers.com]/questions_citing` ; `collection/questions/per_industry_per_round/r1` |
@@ -396,3 +428,9 @@ Use these as the first read for one industry. Each line is a separate cut; do no
 | r2_chatgpt, en, government + public | 138/219 (63.0%) | `site_type_mix_by_language/r2_chatgpt/en/mix/government_plus_public_nonprofit` |
 | r2_chatgpt, zh questions | 5 | `site_type_mix_by_language/r2_chatgpt/zh/questions` |
 | r2_chatgpt, zh, government + public | 21/22 (95.5%) *(small)* | `site_type_mix_by_language/r2_chatgpt/zh/mix/government_plus_public_nonprofit` |
+| r1_chatgpt like for like (dental, family law, tuition), en, government + public | 85/151 (56.3%) | `site_type_mix_by_language_like_for_like/r1_chatgpt/en/mix/government_plus_public_nonprofit` |
+| r1_chatgpt like for like, zh, government + public | 18/33 (54.5%) | `site_type_mix_by_language_like_for_like/r1_chatgpt/zh/mix/government_plus_public_nonprofit` |
+| r1_google_ai_mode like for like, en, government + public | 18/121 (14.9%) | `site_type_mix_by_language_like_for_like/r1_google_ai_mode/en/mix/government_plus_public_nonprofit` |
+| r1_google_ai_mode like for like, zh, government + public | 9/31 (29.0%) | `site_type_mix_by_language_like_for_like/r1_google_ai_mode/zh/mix/government_plus_public_nonprofit` |
+| r2_chatgpt like for like (definition, rules, checklist), en, government + public | 47/57 (82.5%) | `site_type_mix_by_language_like_for_like/r2_chatgpt/en/mix/government_plus_public_nonprofit` |
+| r2_chatgpt like for like, zh, government + public | 21/22 (95.5%) *(small)* | `site_type_mix_by_language_like_for_like/r2_chatgpt/zh/mix/government_plus_public_nonprofit` |

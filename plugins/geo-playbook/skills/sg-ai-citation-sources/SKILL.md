@@ -1,12 +1,12 @@
 ---
 name: sg-ai-citation-sources
-description: Look up which kinds of sources ChatGPT and Google AI Mode cited for Singapore buyer questions like the user's (government and public bodies, business sites, third-party media and directories, forums and video, Google's own cards), using the open AI Citations SG 2026 dataset (110 questions in five industries, asked on 2026-09-23), and turn that source mix into what to publish on the business's own site and where to get listed or corrected. Use when a Singapore business or its agency asks what ChatGPT or Google AI cites for questions in its category; which sites to get listed on to show up in AI answers; whether to write a price guide, comparison, definition, checklist, process or near-me page; whether Reddit, YouTube or forums matter for AI answers; why AI answers keep citing government pages (MOH, the courts, IRAS, MOE, CPF) instead of businesses; or for any dental and aesthetics, family law, tuition, B2B SaaS or e-commerce question about AI-answer sources in Singapore. For crawler access, identity checks, baselines and monthly retests, use the geo-playbook skill.
+description: Look up which kinds of sources ChatGPT and Google AI Mode cited for Singapore buyer questions like the user's, using the open AI Citations SG 2026 dataset (110 questions in five industries, asked on 2026-09-23), and turn that source mix into what to publish on the business's own site and where to get listed or corrected. Use when a Singapore business or its agency asks what ChatGPT or Google AI cites for questions in its category; which sites to get listed on to show up in AI answers; whether to write a price guide, comparison, definition, checklist, process or near-me page; whether Reddit, YouTube or forums matter for AI answers; why AI answers keep citing government pages (MOH, the courts, IRAS, MOE, CPF) instead of businesses; or for any dental and aesthetics, family law, tuition, B2B SaaS or e-commerce question about AI-answer sources in Singapore. For crawler access, identity checks, baselines and monthly retests, use the geo-playbook skill.
 license: CC-BY-4.0
 metadata:
   homepage: https://canlah.ai/data/ai-citations-sg-2026/
   dataset-doi: 10.5281/zenodo.23005020
   repository: https://github.com/Canlah-AI/geo-playbook
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Singapore AI Citation Sources · agent guide
@@ -21,18 +21,19 @@ State this context next to every number you give the user. A number without its 
 
 - **Dataset:** Pang, H. (2026). *Singapore GEO Citation Probes, September 2026 (ChatGPT and Google AI Mode)*, v1.0. Canlah AI. CC BY 4.0. DOI [10.5281/zenodo.23005020](https://doi.org/10.5281/zenodo.23005020). Page: https://canlah.ai/data/ai-citations-sg-2026/
 - **When:** both rounds on 2026-09-23 (Singapore time): round 1 (R1) at 00:10, round 2 (R2) at 01:05.
-- **ChatGPT:** OpenAI Responses API, `gpt-5.5` with web search, approximate location Singapore. The model receipt reads `gpt-5.5-2026-04-23` on 108 of 110 official calls; 2 were not stored.
+- **ChatGPT:** OpenAI Responses API, `gpt-5.5` with web search, approximate location Singapore. The model receipt reads `gpt-5.5-2026-04-23` on 108 of 108 answered official calls.
 - **Google AI Mode:** through a third-party SERP API, `gl=sg`. **R1 only.** For R2, AI Mode is "not measured", which is not the same as "not cited".
+- **Failed calls:** 2 official ChatGPT calls failed (R1-TUI-10, a connection error; R2-TUI-07, a read timeout) and 1 AI Mode call was rate-limited (R1-TUI-03). All three are tuition questions. A failed call returned no answer, so it is "not measured", not "answered without citations", and it is left out of every denominator.
 - **Questions:** five industries (dental and aesthetics, family law, tuition, B2B SaaS, e-commerce). R1: 60 buying-decision questions, 12 per industry, 6 in Chinese. R2: 50 questions in nine question types, 10 per industry, 5 in Chinese.
-- **Counting:** one citation = one distinct URL in one answer, official runs only. R1 ChatGPT: 307 citations, 59 of 60 answers had citations. R1 AI Mode: 219 citations, 55 of 60. R2 ChatGPT: 241 citations, 47 of 50. **R1 and R2 are never added together.**
-- **Site types** are the dataset's rule-based domain classes, not hand-checked: *government* (`.gov.sg`, other `.gov`, and a few listed sites such as `healthhub.sg`), *public* (public hospitals, public universities, statutory, professional and non-profit bodies), *forum/social* (Reddit, YouTube, Facebook, LinkedIn, Medium and similar), *Google cards* (`google.com` pages: AI Mode's own cards and Shopping product cards), and *commercial* (everything else: business sites, media, directories and review sites together; the dataset does not split this class).
+- **Counting:** one citation = one distinct URL in one answer, official runs only. R1 ChatGPT: 307 citations; 59 of 59 answered calls had citations (1 call failed). R1 AI Mode: 219 citations; 55 of 59 (1 call rate-limited). R2 ChatGPT: 241 citations; 47 of 49 (1 call failed). **R1 and R2 are never added together.**
+- **Site types** are the dataset's rule-based domain classes, not hand-checked: *government* (`.gov.sg`, other `.gov`, and a few listed sites such as `healthhub.sg`; it also holds a few foreign regulators such as the US `fda.gov`, 8 citations across the three legs), *public* (public hospitals, public universities, statutory, professional and non-profit bodies), *forum/social* (Reddit, YouTube, Facebook, LinkedIn, Medium and similar), *Google cards* (`google.com` pages: AI Mode's own cards and Shopping product cards), and *commercial* (everything else: business sites, media, directories and review sites together; the dataset does not split this class).
 - **Small:** a share is marked *(small)* when its denominator is under 30 citations or it comes from fewer than 10 questions. Read small shares as direction only.
-- **Recount it:** `python3 scripts/stats.py [DATA_DIR] --out references/stats.json` recomputes every number here (Python 3 standard library; with no folder it downloads the published files at a pinned commit and records their sha256). `python3 scripts/check_numbers.py` confirms each number in this file matches `references/stats.json`. `references/findings.md` lists every number with its key.
+- **Recount it:** `python3 scripts/stats.py [DATA_DIR] --out references/stats.json` recomputes every number here (Python 3 standard library; with no folder it downloads the published files at a pinned commit once, caches them, and records their sha256). `python3 scripts/check_numbers.py` confirms that every n/N, every n of N and every count with a percentage in this file matches `references/stats.json`. `references/findings.md` lists every number, bare counts included, with its key.
 
 ## Ground rules (every step)
 
 1. **Quote numbers as n/N with leg, date and subset.** For example: "R1 ChatGPT, dental, 12 questions, 2026-09-23: 38 of 50 citations went to government or public bodies." Never give a bare percentage.
-2. **A source mix, not a ranking.** Each question was asked once. When 30 R2 questions were asked again minutes later, only 53 of 222 cited URLs repeated. Never say a site "ranks first" or "always gets cited".
+2. **A source mix, not a ranking.** Each question was asked once. When 30 R2 questions were asked again minutes later, only 53 of 222 distinct cited URLs appeared in both asks. Never say a site "ranks first" or "always gets cited".
 3. **Describe what was cited, not why.** The data shows which sources appeared. It does not show how either engine chooses. Do not explain results with claims about the engines' internals.
 4. **Say "not measured" when it is.** Outside Singapore, outside the five industries, Google AI Mode in R2, Perplexity, Copilot, the consumer apps: none of these were measured. A nearby industry may be used as a hypothesis only, labelled as such.
 5. **Business domains are examples, not ratings.** `lookup.py` prints the URLs each answer cited, including clinics, firms, schools and brands. Treat them as examples of page types from one night. Anything that names or compares competitors is for the user's internal use, not public material.
@@ -64,13 +65,13 @@ Ask, in one message (pre-fill what you can see on the business's site):
 | The question looks like… | Type | Measured in |
 |---|---|---|
 | "How much does X cost", "price of X" | `price` | R1, both engines (22 questions) |
-| "Best X in Singapore", "top 5 X" | `best_list` | R1, both engines (22 questions) |
-| "X vs Y", "which is better" | `comparison` | R1, both engines (12 questions) |
+| "Best X in Singapore", "top 5 X" | `best_list` | R1, both engines (22 questions; AI Mode answered 21) |
+| "X vs Y", "which is better" | `comparison` | R1, both engines (12 questions, 5 of them B2B SaaS) |
 | "Am I eligible", "how do I apply / file / claim" | `eligibility_or_process` | R1, both engines (10 questions, 7 of them family law) |
 | "What is X" | `definition` | R2, ChatGPT only (6 questions) |
 | "Steps to…", "how to do X" | `step_by_step` | R2, ChatGPT only (5) |
 | "What should I prepare / checklist for X" | `checklist` | R2, ChatGPT only (5) |
-| "Complete guide to X" | `complete_guide` | R2, ChatGPT only (5) |
+| "Complete guide to X" | `complete_guide` | R2, ChatGPT only (5; 1 call failed) |
 | "Is it legal / what are the rules for X" | `rules_and_legality` | R2, ChatGPT only (8) |
 | "How much will it cost in my case" | `cost_for_my_case` | R2, ChatGPT only (5) |
 | "What percentage / how many…" | `statistic` | R2, ChatGPT only (5) |
@@ -119,7 +120,7 @@ So plan for each engine separately. One page can serve both, but check both.
 
 ### 2. Industry: share of citations by site type (Table A)
 
-Each industry has 12 R1 and 10 R2 questions. R1 and R2 use different questions, so compare columns with care.
+Each industry has 12 R1 and 10 R2 questions. Tuition has one fewer answered question on each leg (11 R1 ChatGPT, 11 R1 AI Mode, 9 R2 ChatGPT) because of the three failed calls. R1 and R2 use different questions, so compare columns with care.
 
 | Industry | R1 ChatGPT: government + public | R1 AI Mode: government + public | R1 AI Mode: commercial | R1 AI Mode: forum/social | R1 AI Mode: Google cards | R2 ChatGPT: government + public |
 |---|---|---|---|---|---|---|
@@ -132,7 +133,7 @@ Each industry has 12 R1 and 10 R2 questions. R1 and R2 use different questions, 
 
 - In R1 family law, government sites alone took 46 of 60 ChatGPT citations (76.7%).
 - R1 ChatGPT cited no forum/social page and no Google card in any industry (0 of 307).
-- R2 ChatGPT sent more to government + public than R1 ChatGPT (159/241 against 117/307). The two rounds asked different kinds of questions, so this is a difference in question mix, not a change over time.
+- R2 ChatGPT sent more to government + public than R1 ChatGPT (159/241 against 117/307). The two rounds asked different questions, so the two shares are not comparable and say nothing about change over time.
 
 ## Findings · question types
 
@@ -143,25 +144,32 @@ R1, both engines (a question with two tags counts under both):
 | Type (questions) | ChatGPT | Google AI Mode |
 |---|---|---|
 | Price (22) | government + public 40/99 (40.4%); commercial 59/99 (59.6%) | government + public 6/83 (7.2%); commercial 73/83 (88.0%) |
-| Best-list (22; 16 of them tuition or e-commerce) | commercial 120/148 (81.1%); government + public 28/148 (18.9%) | commercial 46/73 (63.0%); forum/social 11/73 (15.1%); Google cards 10/73 (13.7%) |
-| Comparison (12) | commercial 36/52 (69.2%); forum/social 0/52 (0.0%) | forum/social 15/41 (36.6%); commercial 23/41 (56.1%) |
+| Best-list (22; 16 of them tuition or e-commerce; AI Mode answered 21) | commercial 120/148 (81.1%); government + public 28/148 (18.9%) | commercial 46/73 (63.0%); forum/social 11/73 (15.1%); Google cards 10/73 (13.7%) |
+| Comparison (12; 5 of them B2B SaaS) | commercial 36/52 (69.2%); forum/social 0/52 (0.0%) | forum/social 15/41 (36.6%); commercial 23/41 (56.1%) |
 | Eligibility or process (10; 7 of them family law) | government + public 46/48 (95.8%) | government + public 20/46 (43.5%); commercial 23/46 (50.0%) |
+
+On R1 comparison questions, all 15 AI Mode forum/social citations came from B2B SaaS (10) and e-commerce (5) questions. The 4 dental comparison questions had none, and the 1 tuition comparison question had no AI Mode citations at all.
 
 R2, ChatGPT only (5 to 8 questions per type, so every row is *(small)* by question count):
 
-| Type (questions; with citations) | Government + public | Commercial |
+| Type (questions; answered; answered with citations) | Government + public | Commercial |
 |---|---|---|
-| Definition (6; 5) | 17/18 (94.4%) | 1/18 (5.6%) |
-| Step-by-step (5; 5) | 34/36 (94.4%) | 2/36 (5.6%) |
-| Checklist (5; 4) | 20/21 (95.2%) | 1/21 (4.8%) |
-| Complete guide (5; 4) | 29/35 (82.9%) | 6/35 (17.1%) |
-| Rules and legality (8; 8) | 31/40 (77.5%) | 9/40 (22.5%) |
-| Cost for my case (5; 5) | 15/23 (65.2%) | 8/23 (34.8%) |
-| Statistic (5; 5) | 7/11 (63.6%) | 3/11 (27.3%) |
-| Near-me (5; 5) | 2/30 (6.7%) | 28/30 (93.3%) |
-| Is-X-good review (6; 6) | 4/27 (14.8%) | 21/27 (77.8%); forum/social 2/27 (7.4%) |
+| Definition (6; 6; 5) | 17/18 (94.4%) | 1/18 (5.6%) |
+| Step-by-step (5; 5; 5) | 34/36 (94.4%) | 2/36 (5.6%) |
+| Checklist (5; 5; 4) | 20/21 (95.2%) | 1/21 (4.8%) |
+| Complete guide (5; 4, 1 call failed; 4) | 29/35 (82.9%) | 6/35 (17.1%) |
+| Rules and legality (8; 8; 8) | 31/40 (77.5%) | 9/40 (22.5%) |
+| Cost for my case (5; 5; 5) | 15/23 (65.2%) | 8/23 (34.8%) |
+| Statistic (5; 5; 5) | 7/11 (63.6%) | 3/11 (27.3%) |
+| Near-me (5; 5; 5) | 2/30 (6.7%) | 28/30 (93.3%) |
+| Is-X-good review (6; 6; 6) | 4/27 (14.8%) | 21/27 (77.8%); forum/social 2/27 (7.4%) |
 
-Read it as: in this sample, "what is / how do I / what are the rules" questions went mostly to public sources on ChatGPT, while "where / who / is it good / how much" questions went mostly to commercial sites, and on AI Mode more so.
+Read it as, type by type, in this sample:
+
+- **Mostly public sources on ChatGPT:** R2 definition, step-by-step, checklist and rules questions (rows above, all small), and R1 eligibility or process questions (46/48, 7 of the 10 from family law).
+- **Mostly commercial on both engines:** R1 best-list (ChatGPT 120/148, AI Mode 46/73) and R1 price questions (ChatGPT 59/99, AI Mode 73/83). AI Mode leaned further to commercial pages than ChatGPT on price, not on best-list.
+- **Mostly commercial on ChatGPT:** R2 near-me (28/30) and is-X-good (21/27), both small. AI Mode was not measured on these types.
+- **Different from R1 price:** R2 "cost for my case" questions on ChatGPT went 15/23 to public sources (small).
 
 ## Findings · sources, stability and pages
 
@@ -184,7 +192,7 @@ ChatGPT position is the order of first mention in the answer text; AI Mode posit
 
 30 R2 questions (dental, B2B SaaS, e-commerce) were asked to ChatGPT a second time, minutes later:
 
-- 53 of 222 URLs repeated (23.9%); 64 of 146 domains repeated (43.8%); 1 of 30 questions returned the identical URL set.
+- 53 of 222 distinct URLs appeared in both asks (23.9%); 64 of 146 domains did (43.8%). Of the 29 questions that cited anything in either ask, 1 returned the identical URL set, and that was a 2-URL answer.
 - The government + public share barely moved: 83/138 (60.1%) in the official run, 80/137 (58.4%) on the second ask.
 
 So read the source mix, and re-ask any question more than once before judging it.
@@ -199,11 +207,11 @@ Share of citations going to domains cited in two or more questions of the same i
 | R1 AI Mode | 15/52 (28.8%) | 32/52 (61.5%) | 23/48 (47.9%) | 15/40 (37.5%); all 3 are forum/social | 18/27 (66.7%) *(small)* |
 | R2 ChatGPT | 14/43 (32.6%) | 45/59 (76.3%) | 22/44 (50.0%) | 32/61 (52.5%) | 0/34 (0.0%) |
 
-Public bodies that recurred (questions citing them, out of that industry's 12 R1 or 10 R2 questions):
+Public bodies that recurred (questions citing them, out of that industry's answered questions on that leg: 12 R1 and 10 R2, except tuition with 11 R1 ChatGPT and 9 R2 ChatGPT):
 
-- Dental: `moh.gov.sg` in 7 of 12 (R1 ChatGPT) and 5 of 10 (R2 ChatGPT); `singhealth.com.sg` in 5 of 12 (R1 ChatGPT); `sdc.gov.sg` in 2 of 12 (R1 ChatGPT); `cpf.gov.sg` in 3 of 10 (R2 ChatGPT).
+- Dental: `moh.gov.sg` in 7 of 12 (R1 ChatGPT) and 5 of 10 (R2 ChatGPT); `singhealth.com.sg` in 5 of 12 (R1 ChatGPT); `sdc.gov.sg` in 2 of 12 (R1 ChatGPT); `cpf.gov.sg` in 3 of 10 (R2 ChatGPT); `fda.gov`, the US regulator, also in 3 of 10 (R2 ChatGPT).
 - Family law: `judiciary.gov.sg` in 10 of 12 (R1 ChatGPT), 5 of 12 (R1 AI Mode) and 7 of 10 (R2 ChatGPT); `ask.gov.sg` in 5 of 12 (R1 ChatGPT); `agc.gov.sg` in 4 of 10 (R2 ChatGPT).
-- Tuition: `moe.gov.sg` in 3 of 10 and `moe.edu.sg` in 2 of 10 (R2 ChatGPT); `seab.gov.sg` in 2 of 10 (R2 ChatGPT).
+- Tuition: `moe.gov.sg` in 3 of 9 and `moe.edu.sg` in 2 of 9 (R2 ChatGPT); `seab.gov.sg` in 2 of 9 (R2 ChatGPT).
 - B2B SaaS: `iras.gov.sg` in 5 of 10 and `cpf.gov.sg` in 3 of 10 (R2 ChatGPT); `mom.gov.sg` and `imda.gov.sg` in 2 of 10 each.
 - E-commerce: `nea.gov.sg` in 3 of 12 (R1 ChatGPT).
 
@@ -230,20 +238,27 @@ Other industries have no per-citation page type; do not carry these shares over.
 
 ### 10. Chinese questions *(small)*
 
-- R2 ChatGPT: Chinese questions sent 21 of 22 citations to government + public (5 questions), against 138 of 219 for English.
-- R1 ChatGPT: 18 of 33 (6 questions), against 99 of 274 for English. R1 AI Mode: 9 of 31 (6 questions), against 18 of 188.
+The Chinese questions are not spread like the English ones, so language cannot be read on its own here. R1: all 6 Chinese questions come from dental, family law and tuition (none from B2B SaaS or e-commerce, the two industries with the lowest government + public shares on both R1 legs). R2: all 5 are definition, rules or checklist questions, the types that went mostly to public sources in English too.
+
+Share of citations to government + public, Chinese against English questions from the same industries (R1) or the same question types (R2):
+
+- R1 ChatGPT: Chinese 18 of 33 (6 questions), English 85 of 151. No clear gap.
+- R1 AI Mode: Chinese 9 of 31 (6 questions), English 18 of 121. A gap remains, on 6 questions.
+- R2 ChatGPT: Chinese 21 of 22 (5 questions), English 47 of 57.
+
+Against all English questions the gaps look larger (R1 ChatGPT 99 of 274, R1 AI Mode 18 of 188, R2 ChatGPT 138 of 219). Restricting English to the same industries or types shrinks every gap and closes the R1 ChatGPT one, so in this sample language cannot be separated from industry and question type.
 
 ## What to do
 
-Each row starts from the source mix (measured) and gives the practice that follows (not measured).
+Each row starts from the source mix (measured) and gives the practice that follows (not measured). Every number in this table: AI Citations SG 2026, Singapore, 2026-09-23, API results, one ask per question; R1 = 60 questions on ChatGPT and Google AI Mode, R2 = 50 other questions on ChatGPT only.
 
 | When the mix leans to… | On your own site | Get listed or corrected |
 |---|---|---|
-| **Government and public bodies** (ChatGPT on definition, process, checklist, rules and eligibility questions; dental and family law overall) | You will not replace the official page, so sit next to it. One page per question: the direct answer in the first lines, every fact matching the official source (name it, link it, date it), then what the official page lacks: your fee, your steps, what to bring, who to call. Definition and "one question, one page" types for dental. | Check that every official register, public directory or professional-body listing that names you is current. Correct errors through the body's own process. |
-| **Commercial pages on price** (AI Mode price questions 73/83; dental AI Mode price guides 16/52) | A price guide page with an HTML table: real prices or ranges, what is included, the date, and a short "what changes the price" section. In regulated industries, write it within the price rules first. | Make sure third-party price roundups that list you show your current prices. |
-| **Commercial pages on best-list, near-me and review questions** (ChatGPT best-list 120/148; near-me 28/30; is-X-good 21/27) | A plain page per branch or service: name, address, nearest MRT, hours, services, prices, credentials, in visible HTML. | Third-party directories, rankings and media that cover your category (for example legal directories in family law). Ask for factual corrections, never for paid placement presented as editorial. |
-| **Forum, video and social** (AI Mode only in this sample: comparison 15/41; B2B SaaS 16/40) | A comparison page on your own site that answers the "X vs Y" question fairly. | Genuine presence on YouTube and Reddit: product demos, how-to videos, staff answers that disclose who they are. No fake reviews or planted posts. The sample shows no ChatGPT lever here (R1: 0/307). |
-| **Google cards** (AI Mode: e-commerce 12/27 *(small)*; best-list 10/73) | — | The cards are Google's own pages, and the data does not show what feeds them. The practical step is to keep your Google Business Profile and product listings complete and accurate. |
+| **Government and public bodies** (R2 ChatGPT definition, step-by-step, checklist and rules questions, all small; R1 ChatGPT eligibility or process 46/48; R1 ChatGPT dental 38/50 and family law 48/60) | You will not replace the official page, so sit next to it. One page per question: the direct answer in the first lines, every fact matching the official source (name it, link it, date it), then what the official page lacks: your fee, your steps, what to bring, who to call. Definition and "one question, one page" types for dental. | Check that every official register, public directory or professional-body listing that names you is current. Correct errors through the body's own process. |
+| **Commercial pages on price** (R1 AI Mode price 73/83; R1 ChatGPT price 59/99; R1 AI Mode dental price guides 16/52. Not R2 ChatGPT "cost for my case": 15/23 public, small) | A price guide page with an HTML table: real prices or ranges, what is included, the date, and a short "what changes the price" section. In regulated industries, write it within the price rules first. | Make sure third-party price roundups that list you show your current prices. |
+| **Commercial pages on best-list, near-me and review questions** (R1 ChatGPT best-list 120/148; R2 ChatGPT near-me 28/30, 5 questions, small; R2 ChatGPT is-X-good 21/27, 6 questions, small) | A plain page per branch or service: name, address, nearest MRT, hours, services, prices, credentials, in visible HTML. | Third-party directories, rankings and media that cover your category (for example legal directories in family law). Ask for factual corrections, never for paid placement presented as editorial. |
+| **Forum, video and social** (mostly R1 AI Mode in this sample: comparison 15/41, all of them on B2B SaaS and e-commerce questions; B2B SaaS overall 16/40) | A comparison page on your own site that answers the "X vs Y" question fairly. | Genuine presence on YouTube and Reddit: product demos, how-to videos, staff answers that disclose who they are. No fake reviews or planted posts. ChatGPT rarely cited these sites in this sample (R1 0/307, R2 3/241). |
+| **Google cards** (R1 AI Mode: e-commerce 12/27 *(small)*; best-list 10/73) | — | The cards are Google's own pages, and the data does not show what feeds them. The practical step is to keep your Google Business Profile and product listings complete and accurate. |
 | **Any cited page** (92 teardowns) | Put the answer in the first 30% of the page; put prices and specs in a real table; add an FAQ block for the follow-up questions. These are common features of cited pages, not guarantees. | — |
 
 Then tell the user to check their own questions: re-ask them on both engines more than once, before and after the change, because one ask is a sample.
@@ -251,7 +266,8 @@ Then tell the user to check their own questions: re-ask them on both engines mor
 ## Caveats (say the relevant ones every time)
 
 - **Small samples.** 12 R1 and 10 R2 questions per industry; 5 to 8 questions per R2 type; 1 to 22 per R1 tag.
-- **One ask per question.** URLs repeated only 53 of 222 times on a second ask. These are source mixes, never rankings.
+- **One ask per question.** Only 53 of 222 distinct URLs appeared in both asks when 30 questions were asked twice. These are source mixes, never rankings.
+- **Failed calls.** 3 calls returned nothing (2 ChatGPT, 1 AI Mode, all tuition). They are not measured, not "no citations".
 - **Engines.** AI Mode was measured in R1 only. All results are API results, not what a person sees in the consumer apps, and AI Mode went through a third-party API.
 - **Scope.** Singapore only, five industries, mostly English, one night (2026-09-23).
 - **Site types** are classified by domain rules and were not hand-checked. "Commercial" mixes businesses, media, directories and review sites.
@@ -266,10 +282,10 @@ Then tell the user to check their own questions: re-ask them on both engines mor
 | [references/stats.json](references/stats.json) | All computed numbers, including top domains per industry and leg, and the input file hashes |
 | [scripts/stats.py](scripts/stats.py) | Recompute `stats.json` from the dataset |
 | [scripts/lookup.py](scripts/lookup.py) | Step 4: the closest measured questions and what each engine cited |
-| [scripts/check_numbers.py](scripts/check_numbers.py) | Confirm every number in `SKILL.md` and `findings.md` matches `stats.json` |
+| [scripts/check_numbers.py](scripts/check_numbers.py) | Confirm every n/N, n of N and count with a percentage in `SKILL.md` and `findings.md` matches `stats.json` |
 
 ## Cite and credit
 
 Data: Pang, Haoyang (2026). *Singapore GEO Citation Probes, September 2026 (ChatGPT and Google AI Mode)* (Version 1.0) [Data set]. Canlah AI. Zenodo. https://doi.org/10.5281/zenodo.23005020 · https://canlah.ai/data/ai-citations-sg-2026/ · https://github.com/Canlah-AI/ai-citations-sg-2026 (CC BY 4.0). The pages behind the cited URLs belong to their owners.
 
-Content © Canlah AI, CC BY 4.0. Scripts: MIT (see `LICENSE-CODE` at the repository root). Attribute as: "Singapore AI Citation Sources by Canlah AI, data from AI Citations SG 2026 (DOI 10.5281/zenodo.23005020)".
+Content © Canlah AI, CC BY 4.0. Scripts: MIT, © 2026 Canlah AI (see `scripts/LICENSE-CODE`). Attribute as: "Singapore AI Citation Sources by Canlah AI, data from AI Citations SG 2026 (DOI 10.5281/zenodo.23005020)".
