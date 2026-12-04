@@ -88,12 +88,14 @@ Other ways in:
 
 | You use | Do this |
 |---|---|
-| Claude Code, as a personal skill | copy the folder `plugins/geo-playbook/skills/geo-playbook/` (it holds `SKILL.md` and `references/`) to `~/.claude/skills/geo-playbook` |
+| Claude Code, as a personal skill | copy the folder `plugins/geo-playbook/skills/geo-playbook/` (it holds `SKILL.md` and `references/`) to `~/.claude/skills/geo-playbook`; for the second skill, copy `plugins/geo-playbook/skills/sg-ai-citation-sources/` to `~/.claude/skills/sg-ai-citation-sources` |
 | Gemini CLI | `gemini extensions install https://github.com/Canlah-AI/geo-playbook` |
 | Codex, Cursor, OpenClaw or any agent that reads `AGENTS.md` | Copy [`AGENTS.md`](AGENTS.md) and `plugins/geo-playbook/skills/geo-playbook/references/` (as `references/`) into your project root, or add this repo as a submodule. Same instructions as `SKILL.md`, nothing Claude-specific |
 | The skills CLI | `npx skills add Canlah-AI/geo-playbook` |
 
 The skill loads on requests like "audit my site for ChatGPT visibility", "why does AI get our prices wrong", "write a price guide page AI will quote" or "we're a dental clinic, what can we publish?".
+
+A second skill, **`sg-ai-citation-sources`**, answers a narrower question: for a Singapore business's category and one buyer question, which kinds of sources did ChatGPT and Google AI Mode cite in the open dataset (government and public bodies, business sites, third-party media and directories, forums and video, Google's own cards), and what should the business publish and where should it get listed as a result. It ships with scripts that recount every number from the dataset. It loads on requests like "what does ChatGPT cite for family lawyer questions in Singapore" or "should our tuition centre bother with Reddit for AI answers".
 
 ## What your agent will do
 
@@ -169,13 +171,19 @@ plugins/geo-playbook/        the Claude plugin (as listed in the Claude director
       audit-checklist.md       five door gates, identity checks, per-page gates
       measurement.md           three numbers, noise band, baseline, monthly routine
       myths.md                 five things sold as GEO, and what to do instead
+  skills/sg-ai-citation-sources/
+    SKILL.md                 which sources ChatGPT and Google AI Mode cited for Singapore buyer questions, and what to publish
+    references/
+      findings.md              every number in the skill with its stats.json key, plus one card per industry
+      stats.json               all numbers, recomputed from the open dataset
+    scripts/                   stats.py (recount), lookup.py (closest measured questions), check_numbers.py (MIT)
 AGENTS.md                    the same guide for any agent that reads AGENTS.md
 tools/                       build scripts for the book and site (MIT)
 .claude-plugin/              marketplace manifest (points to plugins/geo-playbook)
 CITATION.cff                 citation metadata (GitHub's "Cite this repository" button)
 CREDITS.md                   what we borrowed, how we differ, what we have not done
 LICENSE                      CC BY 4.0 (content)
-LICENSE-CODE                 MIT (code in tools/)
+LICENSE-CODE                 MIT (code in tools/ and skills/*/scripts/)
 ```
 
 ## Cite
@@ -204,7 +212,7 @@ Attribution for reuse under CC BY 4.0: *GEO Playbook by Canlah AI, https://canla
 
 **Credits.** This playbook was not written from scratch. We borrowed template structures, sentence patterns and rule names from Aaron He's open-source [aaron-marketing-skills](https://github.com/aaron-he-zhu/aaron-marketing-skills) (Apache-2.0), rewritten rather than copied; five page types come from a teardown of a GEO agency's public blog (not named; four are the unmeasured tier C types, the fifth was merged into a measured type); and the rules rest on public studies, official crawler documentation and regulations listed row by row. None of the people or organisations credited took part in or reviewed this work. Full list: [`CREDITS.md`](CREDITS.md). Wrong attribution? Please open an issue.
 
-**License.** Content (all Markdown in this repository and the playbook on canlah.ai): [CC BY 4.0](LICENSE). Code in `tools/`: [MIT](LICENSE-CODE), © 2026 Canlah AI.
+**License.** Content (all Markdown in this repository and the playbook on canlah.ai): [CC BY 4.0](LICENSE). Code in `tools/` and in `plugins/geo-playbook/skills/*/scripts/`: [MIT](LICENSE-CODE), © 2026 Canlah AI.
 
 **Related.**
 

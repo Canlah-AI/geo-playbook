@@ -1,0 +1,4780 @@
+{
+  "meta": {
+    "dataset": {
+      "title": "Singapore GEO Citation Probes, September 2026 (ChatGPT and Google AI Mode)",
+      "version": "1.0",
+      "publisher": "Canlah AI",
+      "doi": "10.5281/zenodo.23005020",
+      "doi_url": "https://doi.org/10.5281/zenodo.23005020",
+      "page": "https://canlah.ai/data/ai-citations-sg-2026/",
+      "repository": "https://github.com/Canlah-AI/ai-citations-sg-2026",
+      "licence": "CC BY 4.0"
+    },
+    "script": "plugins/geo-playbook/skills/sg-ai-citation-sources/scripts/stats.py",
+    "script_version": "1.0.0",
+    "data_source": "downloaded from https://raw.githubusercontent.com/Canlah-AI/ai-citations-sg-2026/4aa62e9028cdeccb3900425fb0767eb638d7e2fd/",
+    "pinned_commit_for_download": "4aa62e9028cdeccb3900425fb0767eb638d7e2fd",
+    "input_sha256": {
+      "queries.csv": "b4d998fd9b8079e0c5c904499a565d8182e515b8346a4f83b0316d701c9d1aba",
+      "citations.csv": "1df21b9c152477ee42c8194c91c58570acba9c72da7f85d56fcafa947fe68aab",
+      "page_types.csv": "eb21f2b4e2da9a4b87a56131330f8efbc5376d0a0b214a55026b66296bda595c",
+      "page_annotations.csv": "56e8b4c5bcd5a0155d73ee82b8a5128ddadf0bb77de041f68b91957f09083c00",
+      "chatgpt_answers.jsonl": "97c01c0e07827b6fe56f3b7b384c82340b2ff11ccbd5207b938d237f5c4c910e"
+    },
+    "counting_unit": "one citation = one distinct URL inside one answer; official runs only unless a section says otherwise",
+    "small_sample_threshold": "shares with a denominator below 30 carry small_sample: true",
+    "site_type_note": "site_type is the dataset's rule-based domain classification (not hand-checked). commercial_media_other mixes business sites, media, directories and review sites; the dataset does not split it further."
+  },
+  "collection": {
+    "probed_at": [
+      {
+        "round": "r1",
+        "probed_at": "2026-09-23 00:10 UTC+08:00",
+        "questions": 60
+      },
+      {
+        "round": "r2",
+        "probed_at": "2026-09-23 01:05 UTC+08:00",
+        "questions": 50
+      }
+    ],
+    "engines": {
+      "chatgpt": "OpenAI Responses API, model gpt-5.5 with the web_search tool, approximate location Singapore (rounds 1 and 2)",
+      "google_ai_mode": "Google AI Mode through a third-party SERP API, gl=sg, hl=en (round 1 only)"
+    },
+    "chatgpt_model_receipts_official": {
+      "gpt-5.5-2026-04-23": 108,
+      "not stored": 2
+    },
+    "chatgpt_user_locations": {
+      "{\"city\": \"Singapore\", \"country\": \"SG\", \"type\": \"approximate\"}": 141
+    },
+    "questions": {
+      "total": 110,
+      "by_round": {
+        "r1": 60,
+        "r2": 50
+      },
+      "by_round_language": {
+        "r1_en": 54,
+        "r1_zh": 6,
+        "r2_en": 45,
+        "r2_zh": 5
+      },
+      "per_industry_per_round": {
+        "r1": 12,
+        "r2": 10
+      }
+    },
+    "note": "API results, not the consumer apps. Each question asked once in the official runs."
+  },
+  "overview": {
+    "r1_chatgpt": {
+      "questions": 60,
+      "status": {
+        "error": 1,
+        "ok": 59
+      },
+      "answers_with_citations": {
+        "n": 59,
+        "of": 60,
+        "pct": 98.3
+      },
+      "citations": 307,
+      "distinct_urls": 283,
+      "distinct_reg_domains": 181,
+      "mean_citations_per_answer_with_citations": 5.2
+    },
+    "r1_google_ai_mode": {
+      "questions": 60,
+      "status": {
+        "ok": 55,
+        "ok_no_citations": 4,
+        "rate_limited": 1
+      },
+      "answers_with_citations": {
+        "n": 55,
+        "of": 60,
+        "pct": 91.7
+      },
+      "citations": 219,
+      "distinct_urls": 210,
+      "distinct_reg_domains": 121,
+      "mean_citations_per_answer_with_citations": 3.98
+    },
+    "r2_chatgpt": {
+      "questions": 50,
+      "status": {
+        "error": 1,
+        "ok": 47,
+        "ok_no_citations": 2
+      },
+      "answers_with_citations": {
+        "n": 47,
+        "of": 50,
+        "pct": 94.0
+      },
+      "citations": 241,
+      "distinct_urls": 225,
+      "distinct_reg_domains": 112,
+      "mean_citations_per_answer_with_citations": 5.13
+    }
+  },
+  "site_type_mix_by_industry": {
+    "r1_chatgpt": {
+      "all_industries": {
+        "citations": 307,
+        "questions": 59,
+        "mix": {
+          "government": {
+            "n": 102,
+            "of": 307,
+            "pct": 33.2
+          },
+          "public_nonprofit": {
+            "n": 15,
+            "of": 307,
+            "pct": 4.9
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 307,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 307,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 190,
+            "of": 307,
+            "pct": 61.9
+          },
+          "government_plus_public_nonprofit": {
+            "n": 117,
+            "of": 307,
+            "pct": 38.1
+          }
+        }
+      },
+      "dental_aesthetics": {
+        "citations": 50,
+        "questions": 12,
+        "mix": {
+          "government": {
+            "n": 27,
+            "of": 50,
+            "pct": 54.0
+          },
+          "public_nonprofit": {
+            "n": 11,
+            "of": 50,
+            "pct": 22.0
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 50,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 50,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 12,
+            "of": 50,
+            "pct": 24.0
+          },
+          "government_plus_public_nonprofit": {
+            "n": 38,
+            "of": 50,
+            "pct": 76.0
+          }
+        }
+      },
+      "family_law": {
+        "citations": 60,
+        "questions": 12,
+        "mix": {
+          "government": {
+            "n": 46,
+            "of": 60,
+            "pct": 76.7
+          },
+          "public_nonprofit": {
+            "n": 2,
+            "of": 60,
+            "pct": 3.3
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 60,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 60,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 12,
+            "of": 60,
+            "pct": 20.0
+          },
+          "government_plus_public_nonprofit": {
+            "n": 48,
+            "of": 60,
+            "pct": 80.0
+          }
+        }
+      },
+      "tuition_education": {
+        "citations": 74,
+        "questions": 11,
+        "mix": {
+          "government": {
+            "n": 15,
+            "of": 74,
+            "pct": 20.3
+          },
+          "public_nonprofit": {
+            "n": 2,
+            "of": 74,
+            "pct": 2.7
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 74,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 74,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 57,
+            "of": 74,
+            "pct": 77.0
+          },
+          "government_plus_public_nonprofit": {
+            "n": 17,
+            "of": 74,
+            "pct": 23.0
+          }
+        }
+      },
+      "b2b_saas": {
+        "citations": 55,
+        "questions": 12,
+        "mix": {
+          "government": {
+            "n": 6,
+            "of": 55,
+            "pct": 10.9
+          },
+          "public_nonprofit": {
+            "n": 0,
+            "of": 55,
+            "pct": 0.0
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 55,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 55,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 49,
+            "of": 55,
+            "pct": 89.1
+          },
+          "government_plus_public_nonprofit": {
+            "n": 6,
+            "of": 55,
+            "pct": 10.9
+          }
+        }
+      },
+      "ecommerce": {
+        "citations": 68,
+        "questions": 12,
+        "mix": {
+          "government": {
+            "n": 8,
+            "of": 68,
+            "pct": 11.8
+          },
+          "public_nonprofit": {
+            "n": 0,
+            "of": 68,
+            "pct": 0.0
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 68,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 68,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 60,
+            "of": 68,
+            "pct": 88.2
+          },
+          "government_plus_public_nonprofit": {
+            "n": 8,
+            "of": 68,
+            "pct": 11.8
+          }
+        }
+      }
+    },
+    "r1_google_ai_mode": {
+      "all_industries": {
+        "citations": 219,
+        "questions": 55,
+        "mix": {
+          "government": {
+            "n": 22,
+            "of": 219,
+            "pct": 10.0
+          },
+          "public_nonprofit": {
+            "n": 5,
+            "of": 219,
+            "pct": 2.3
+          },
+          "ugc_social": {
+            "n": 30,
+            "of": 219,
+            "pct": 13.7
+          },
+          "google_internal": {
+            "n": 17,
+            "of": 219,
+            "pct": 7.8
+          },
+          "commercial_media_other": {
+            "n": 145,
+            "of": 219,
+            "pct": 66.2
+          },
+          "government_plus_public_nonprofit": {
+            "n": 27,
+            "of": 219,
+            "pct": 12.3
+          }
+        }
+      },
+      "dental_aesthetics": {
+        "citations": 52,
+        "questions": 12,
+        "mix": {
+          "government": {
+            "n": 4,
+            "of": 52,
+            "pct": 7.7
+          },
+          "public_nonprofit": {
+            "n": 3,
+            "of": 52,
+            "pct": 5.8
+          },
+          "ugc_social": {
+            "n": 2,
+            "of": 52,
+            "pct": 3.8
+          },
+          "google_internal": {
+            "n": 4,
+            "of": 52,
+            "pct": 7.7
+          },
+          "commercial_media_other": {
+            "n": 39,
+            "of": 52,
+            "pct": 75.0
+          },
+          "government_plus_public_nonprofit": {
+            "n": 7,
+            "of": 52,
+            "pct": 13.5
+          }
+        }
+      },
+      "family_law": {
+        "citations": 52,
+        "questions": 12,
+        "mix": {
+          "government": {
+            "n": 14,
+            "of": 52,
+            "pct": 26.9
+          },
+          "public_nonprofit": {
+            "n": 1,
+            "of": 52,
+            "pct": 1.9
+          },
+          "ugc_social": {
+            "n": 1,
+            "of": 52,
+            "pct": 1.9
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 52,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 36,
+            "of": 52,
+            "pct": 69.2
+          },
+          "government_plus_public_nonprofit": {
+            "n": 15,
+            "of": 52,
+            "pct": 28.8
+          }
+        }
+      },
+      "tuition_education": {
+        "citations": 48,
+        "questions": 10,
+        "mix": {
+          "government": {
+            "n": 4,
+            "of": 48,
+            "pct": 8.3
+          },
+          "public_nonprofit": {
+            "n": 1,
+            "of": 48,
+            "pct": 2.1
+          },
+          "ugc_social": {
+            "n": 5,
+            "of": 48,
+            "pct": 10.4
+          },
+          "google_internal": {
+            "n": 1,
+            "of": 48,
+            "pct": 2.1
+          },
+          "commercial_media_other": {
+            "n": 37,
+            "of": 48,
+            "pct": 77.1
+          },
+          "government_plus_public_nonprofit": {
+            "n": 5,
+            "of": 48,
+            "pct": 10.4
+          }
+        }
+      },
+      "b2b_saas": {
+        "citations": 40,
+        "questions": 11,
+        "mix": {
+          "government": {
+            "n": 0,
+            "of": 40,
+            "pct": 0.0
+          },
+          "public_nonprofit": {
+            "n": 0,
+            "of": 40,
+            "pct": 0.0
+          },
+          "ugc_social": {
+            "n": 16,
+            "of": 40,
+            "pct": 40.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 40,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 24,
+            "of": 40,
+            "pct": 60.0
+          },
+          "government_plus_public_nonprofit": {
+            "n": 0,
+            "of": 40,
+            "pct": 0.0
+          }
+        }
+      },
+      "ecommerce": {
+        "citations": 27,
+        "questions": 10,
+        "mix": {
+          "government": {
+            "n": 0,
+            "of": 27,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "public_nonprofit": {
+            "n": 0,
+            "of": 27,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "ugc_social": {
+            "n": 6,
+            "of": 27,
+            "pct": 22.2,
+            "small_sample": true
+          },
+          "google_internal": {
+            "n": 12,
+            "of": 27,
+            "pct": 44.4,
+            "small_sample": true
+          },
+          "commercial_media_other": {
+            "n": 9,
+            "of": 27,
+            "pct": 33.3,
+            "small_sample": true
+          },
+          "government_plus_public_nonprofit": {
+            "n": 0,
+            "of": 27,
+            "pct": 0.0,
+            "small_sample": true
+          }
+        }
+      }
+    },
+    "r2_chatgpt": {
+      "all_industries": {
+        "citations": 241,
+        "questions": 47,
+        "mix": {
+          "government": {
+            "n": 138,
+            "of": 241,
+            "pct": 57.3
+          },
+          "public_nonprofit": {
+            "n": 21,
+            "of": 241,
+            "pct": 8.7
+          },
+          "ugc_social": {
+            "n": 3,
+            "of": 241,
+            "pct": 1.2
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 241,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 79,
+            "of": 241,
+            "pct": 32.8
+          },
+          "government_plus_public_nonprofit": {
+            "n": 159,
+            "of": 241,
+            "pct": 66.0
+          }
+        }
+      },
+      "dental_aesthetics": {
+        "citations": 43,
+        "questions": 9,
+        "mix": {
+          "government": {
+            "n": 23,
+            "of": 43,
+            "pct": 53.5
+          },
+          "public_nonprofit": {
+            "n": 7,
+            "of": 43,
+            "pct": 16.3
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 43,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 43,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 13,
+            "of": 43,
+            "pct": 30.2
+          },
+          "government_plus_public_nonprofit": {
+            "n": 30,
+            "of": 43,
+            "pct": 69.8
+          }
+        }
+      },
+      "family_law": {
+        "citations": 59,
+        "questions": 10,
+        "mix": {
+          "government": {
+            "n": 49,
+            "of": 59,
+            "pct": 83.1
+          },
+          "public_nonprofit": {
+            "n": 1,
+            "of": 59,
+            "pct": 1.7
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 59,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 59,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 9,
+            "of": 59,
+            "pct": 15.3
+          },
+          "government_plus_public_nonprofit": {
+            "n": 50,
+            "of": 59,
+            "pct": 84.7
+          }
+        }
+      },
+      "tuition_education": {
+        "citations": 44,
+        "questions": 9,
+        "mix": {
+          "government": {
+            "n": 17,
+            "of": 44,
+            "pct": 38.6
+          },
+          "public_nonprofit": {
+            "n": 9,
+            "of": 44,
+            "pct": 20.5
+          },
+          "ugc_social": {
+            "n": 2,
+            "of": 44,
+            "pct": 4.5
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 44,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 16,
+            "of": 44,
+            "pct": 36.4
+          },
+          "government_plus_public_nonprofit": {
+            "n": 26,
+            "of": 44,
+            "pct": 59.1
+          }
+        }
+      },
+      "b2b_saas": {
+        "citations": 61,
+        "questions": 10,
+        "mix": {
+          "government": {
+            "n": 33,
+            "of": 61,
+            "pct": 54.1
+          },
+          "public_nonprofit": {
+            "n": 1,
+            "of": 61,
+            "pct": 1.6
+          },
+          "ugc_social": {
+            "n": 1,
+            "of": 61,
+            "pct": 1.6
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 61,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 26,
+            "of": 61,
+            "pct": 42.6
+          },
+          "government_plus_public_nonprofit": {
+            "n": 34,
+            "of": 61,
+            "pct": 55.7
+          }
+        }
+      },
+      "ecommerce": {
+        "citations": 34,
+        "questions": 9,
+        "mix": {
+          "government": {
+            "n": 16,
+            "of": 34,
+            "pct": 47.1
+          },
+          "public_nonprofit": {
+            "n": 3,
+            "of": 34,
+            "pct": 8.8
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 34,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 34,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 15,
+            "of": 34,
+            "pct": 44.1
+          },
+          "government_plus_public_nonprofit": {
+            "n": 19,
+            "of": 34,
+            "pct": 55.9
+          }
+        }
+      }
+    }
+  },
+  "site_type_mix_by_question_type": {
+    "note": "Round 1: decision questions, a question may carry two tags and is then counted under both. Round 2: one family per question; each family has 5 questions (one per industry) except rules_and_legality (8), definition (6) and is_x_good_review (6), because each industry's 10th question is filed under one of the nine families.",
+    "r1": {
+      "best_list": {
+        "questions": 22,
+        "industries": {
+          "b2b_saas": 4,
+          "dental_aesthetics": 1,
+          "ecommerce": 8,
+          "family_law": 1,
+          "tuition_education": 8
+        },
+        "chatgpt": {
+          "citations": 148,
+          "questions": 22,
+          "mix": {
+            "government": {
+              "n": 24,
+              "of": 148,
+              "pct": 16.2
+            },
+            "public_nonprofit": {
+              "n": 4,
+              "of": 148,
+              "pct": 2.7
+            },
+            "ugc_social": {
+              "n": 0,
+              "of": 148,
+              "pct": 0.0
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 148,
+              "pct": 0.0
+            },
+            "commercial_media_other": {
+              "n": 120,
+              "of": 148,
+              "pct": 81.1
+            },
+            "government_plus_public_nonprofit": {
+              "n": 28,
+              "of": 148,
+              "pct": 18.9
+            }
+          }
+        },
+        "google_ai_mode": {
+          "citations": 73,
+          "questions": 19,
+          "mix": {
+            "government": {
+              "n": 4,
+              "of": 73,
+              "pct": 5.5
+            },
+            "public_nonprofit": {
+              "n": 2,
+              "of": 73,
+              "pct": 2.7
+            },
+            "ugc_social": {
+              "n": 11,
+              "of": 73,
+              "pct": 15.1
+            },
+            "google_internal": {
+              "n": 10,
+              "of": 73,
+              "pct": 13.7
+            },
+            "commercial_media_other": {
+              "n": 46,
+              "of": 73,
+              "pct": 63.0
+            },
+            "government_plus_public_nonprofit": {
+              "n": 6,
+              "of": 73,
+              "pct": 8.2
+            }
+          }
+        }
+      },
+      "comparison": {
+        "questions": 12,
+        "industries": {
+          "b2b_saas": 5,
+          "dental_aesthetics": 4,
+          "ecommerce": 2,
+          "tuition_education": 1
+        },
+        "chatgpt": {
+          "citations": 52,
+          "questions": 12,
+          "mix": {
+            "government": {
+              "n": 12,
+              "of": 52,
+              "pct": 23.1
+            },
+            "public_nonprofit": {
+              "n": 4,
+              "of": 52,
+              "pct": 7.7
+            },
+            "ugc_social": {
+              "n": 0,
+              "of": 52,
+              "pct": 0.0
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 52,
+              "pct": 0.0
+            },
+            "commercial_media_other": {
+              "n": 36,
+              "of": 52,
+              "pct": 69.2
+            },
+            "government_plus_public_nonprofit": {
+              "n": 16,
+              "of": 52,
+              "pct": 30.8
+            }
+          }
+        },
+        "google_ai_mode": {
+          "citations": 41,
+          "questions": 11,
+          "mix": {
+            "government": {
+              "n": 0,
+              "of": 41,
+              "pct": 0.0
+            },
+            "public_nonprofit": {
+              "n": 1,
+              "of": 41,
+              "pct": 2.4
+            },
+            "ugc_social": {
+              "n": 15,
+              "of": 41,
+              "pct": 36.6
+            },
+            "google_internal": {
+              "n": 2,
+              "of": 41,
+              "pct": 4.9
+            },
+            "commercial_media_other": {
+              "n": 23,
+              "of": 41,
+              "pct": 56.1
+            },
+            "government_plus_public_nonprofit": {
+              "n": 1,
+              "of": 41,
+              "pct": 2.4
+            }
+          }
+        }
+      },
+      "eligibility_or_process": {
+        "questions": 10,
+        "industries": {
+          "dental_aesthetics": 2,
+          "family_law": 7,
+          "tuition_education": 1
+        },
+        "chatgpt": {
+          "citations": 48,
+          "questions": 10,
+          "mix": {
+            "government": {
+              "n": 45,
+              "of": 48,
+              "pct": 93.8
+            },
+            "public_nonprofit": {
+              "n": 1,
+              "of": 48,
+              "pct": 2.1
+            },
+            "ugc_social": {
+              "n": 0,
+              "of": 48,
+              "pct": 0.0
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 48,
+              "pct": 0.0
+            },
+            "commercial_media_other": {
+              "n": 2,
+              "of": 48,
+              "pct": 4.2
+            },
+            "government_plus_public_nonprofit": {
+              "n": 46,
+              "of": 48,
+              "pct": 95.8
+            }
+          }
+        },
+        "google_ai_mode": {
+          "citations": 46,
+          "questions": 10,
+          "mix": {
+            "government": {
+              "n": 19,
+              "of": 46,
+              "pct": 41.3
+            },
+            "public_nonprofit": {
+              "n": 1,
+              "of": 46,
+              "pct": 2.2
+            },
+            "ugc_social": {
+              "n": 1,
+              "of": 46,
+              "pct": 2.2
+            },
+            "google_internal": {
+              "n": 2,
+              "of": 46,
+              "pct": 4.3
+            },
+            "commercial_media_other": {
+              "n": 23,
+              "of": 46,
+              "pct": 50.0
+            },
+            "government_plus_public_nonprofit": {
+              "n": 20,
+              "of": 46,
+              "pct": 43.5
+            }
+          }
+        }
+      },
+      "how_to_choose": {
+        "questions": 1,
+        "industries": {
+          "b2b_saas": 1
+        },
+        "chatgpt": {
+          "citations": 5,
+          "questions": 1,
+          "mix": {
+            "government": {
+              "n": 2,
+              "of": 5,
+              "pct": 40.0,
+              "small_sample": true
+            },
+            "public_nonprofit": {
+              "n": 0,
+              "of": 5,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "ugc_social": {
+              "n": 0,
+              "of": 5,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 5,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "commercial_media_other": {
+              "n": 3,
+              "of": 5,
+              "pct": 60.0,
+              "small_sample": true
+            },
+            "government_plus_public_nonprofit": {
+              "n": 2,
+              "of": 5,
+              "pct": 40.0,
+              "small_sample": true
+            }
+          }
+        },
+        "google_ai_mode": {
+          "citations": 0,
+          "questions": 0,
+          "mix": {
+            "government": {
+              "n": 0,
+              "of": 0,
+              "pct": null,
+              "small_sample": true
+            },
+            "public_nonprofit": {
+              "n": 0,
+              "of": 0,
+              "pct": null,
+              "small_sample": true
+            },
+            "ugc_social": {
+              "n": 0,
+              "of": 0,
+              "pct": null,
+              "small_sample": true
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 0,
+              "pct": null,
+              "small_sample": true
+            },
+            "commercial_media_other": {
+              "n": 0,
+              "of": 0,
+              "pct": null,
+              "small_sample": true
+            },
+            "government_plus_public_nonprofit": {
+              "n": 0,
+              "of": 0,
+              "pct": null,
+              "small_sample": true
+            }
+          }
+        }
+      },
+      "is_it_worth_it": {
+        "questions": 3,
+        "industries": {
+          "dental_aesthetics": 1,
+          "tuition_education": 2
+        },
+        "chatgpt": {
+          "citations": 13,
+          "questions": 2,
+          "mix": {
+            "government": {
+              "n": 3,
+              "of": 13,
+              "pct": 23.1,
+              "small_sample": true
+            },
+            "public_nonprofit": {
+              "n": 2,
+              "of": 13,
+              "pct": 15.4,
+              "small_sample": true
+            },
+            "ugc_social": {
+              "n": 0,
+              "of": 13,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 13,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "commercial_media_other": {
+              "n": 8,
+              "of": 13,
+              "pct": 61.5,
+              "small_sample": true
+            },
+            "government_plus_public_nonprofit": {
+              "n": 5,
+              "of": 13,
+              "pct": 38.5,
+              "small_sample": true
+            }
+          }
+        },
+        "google_ai_mode": {
+          "citations": 19,
+          "questions": 3,
+          "mix": {
+            "government": {
+              "n": 0,
+              "of": 19,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "public_nonprofit": {
+              "n": 0,
+              "of": 19,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "ugc_social": {
+              "n": 5,
+              "of": 19,
+              "pct": 26.3,
+              "small_sample": true
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 19,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "commercial_media_other": {
+              "n": 14,
+              "of": 19,
+              "pct": 73.7,
+              "small_sample": true
+            },
+            "government_plus_public_nonprofit": {
+              "n": 0,
+              "of": 19,
+              "pct": 0.0,
+              "small_sample": true
+            }
+          }
+        }
+      },
+      "price": {
+        "questions": 22,
+        "industries": {
+          "b2b_saas": 2,
+          "dental_aesthetics": 7,
+          "ecommerce": 2,
+          "family_law": 6,
+          "tuition_education": 5
+        },
+        "chatgpt": {
+          "citations": 99,
+          "questions": 22,
+          "mix": {
+            "government": {
+              "n": 34,
+              "of": 99,
+              "pct": 34.3
+            },
+            "public_nonprofit": {
+              "n": 6,
+              "of": 99,
+              "pct": 6.1
+            },
+            "ugc_social": {
+              "n": 0,
+              "of": 99,
+              "pct": 0.0
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 99,
+              "pct": 0.0
+            },
+            "commercial_media_other": {
+              "n": 59,
+              "of": 99,
+              "pct": 59.6
+            },
+            "government_plus_public_nonprofit": {
+              "n": 40,
+              "of": 99,
+              "pct": 40.4
+            }
+          }
+        },
+        "google_ai_mode": {
+          "citations": 83,
+          "questions": 21,
+          "mix": {
+            "government": {
+              "n": 4,
+              "of": 83,
+              "pct": 4.8
+            },
+            "public_nonprofit": {
+              "n": 2,
+              "of": 83,
+              "pct": 2.4
+            },
+            "ugc_social": {
+              "n": 2,
+              "of": 83,
+              "pct": 2.4
+            },
+            "google_internal": {
+              "n": 2,
+              "of": 83,
+              "pct": 2.4
+            },
+            "commercial_media_other": {
+              "n": 73,
+              "of": 83,
+              "pct": 88.0
+            },
+            "government_plus_public_nonprofit": {
+              "n": 6,
+              "of": 83,
+              "pct": 7.2
+            }
+          }
+        }
+      },
+      "remedy": {
+        "questions": 2,
+        "industries": {
+          "dental_aesthetics": 2
+        },
+        "chatgpt": {
+          "citations": 13,
+          "questions": 2,
+          "mix": {
+            "government": {
+              "n": 11,
+              "of": 13,
+              "pct": 84.6,
+              "small_sample": true
+            },
+            "public_nonprofit": {
+              "n": 1,
+              "of": 13,
+              "pct": 7.7,
+              "small_sample": true
+            },
+            "ugc_social": {
+              "n": 0,
+              "of": 13,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 13,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "commercial_media_other": {
+              "n": 1,
+              "of": 13,
+              "pct": 7.7,
+              "small_sample": true
+            },
+            "government_plus_public_nonprofit": {
+              "n": 12,
+              "of": 13,
+              "pct": 92.3,
+              "small_sample": true
+            }
+          }
+        },
+        "google_ai_mode": {
+          "citations": 10,
+          "questions": 2,
+          "mix": {
+            "government": {
+              "n": 3,
+              "of": 10,
+              "pct": 30.0,
+              "small_sample": true
+            },
+            "public_nonprofit": {
+              "n": 1,
+              "of": 10,
+              "pct": 10.0,
+              "small_sample": true
+            },
+            "ugc_social": {
+              "n": 1,
+              "of": 10,
+              "pct": 10.0,
+              "small_sample": true
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 10,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "commercial_media_other": {
+              "n": 5,
+              "of": 10,
+              "pct": 50.0,
+              "small_sample": true
+            },
+            "government_plus_public_nonprofit": {
+              "n": 4,
+              "of": 10,
+              "pct": 40.0,
+              "small_sample": true
+            }
+          }
+        }
+      },
+      "where_to_buy": {
+        "questions": 2,
+        "industries": {
+          "ecommerce": 2
+        },
+        "chatgpt": {
+          "citations": 12,
+          "questions": 2,
+          "mix": {
+            "government": {
+              "n": 0,
+              "of": 12,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "public_nonprofit": {
+              "n": 0,
+              "of": 12,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "ugc_social": {
+              "n": 0,
+              "of": 12,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "google_internal": {
+              "n": 0,
+              "of": 12,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "commercial_media_other": {
+              "n": 12,
+              "of": 12,
+              "pct": 100.0,
+              "small_sample": true
+            },
+            "government_plus_public_nonprofit": {
+              "n": 0,
+              "of": 12,
+              "pct": 0.0,
+              "small_sample": true
+            }
+          }
+        },
+        "google_ai_mode": {
+          "citations": 6,
+          "questions": 2,
+          "mix": {
+            "government": {
+              "n": 0,
+              "of": 6,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "public_nonprofit": {
+              "n": 0,
+              "of": 6,
+              "pct": 0.0,
+              "small_sample": true
+            },
+            "ugc_social": {
+              "n": 1,
+              "of": 6,
+              "pct": 16.7,
+              "small_sample": true
+            },
+            "google_internal": {
+              "n": 3,
+              "of": 6,
+              "pct": 50.0,
+              "small_sample": true
+            },
+            "commercial_media_other": {
+              "n": 2,
+              "of": 6,
+              "pct": 33.3,
+              "small_sample": true
+            },
+            "government_plus_public_nonprofit": {
+              "n": 0,
+              "of": 6,
+              "pct": 0.0,
+              "small_sample": true
+            }
+          }
+        }
+      }
+    },
+    "r2_chatgpt": {
+      "checklist": {
+        "citations": 21,
+        "questions": 4,
+        "mix": {
+          "government": {
+            "n": 18,
+            "of": 21,
+            "pct": 85.7,
+            "small_sample": true
+          },
+          "public_nonprofit": {
+            "n": 2,
+            "of": 21,
+            "pct": 9.5,
+            "small_sample": true
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 21,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 21,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "commercial_media_other": {
+            "n": 1,
+            "of": 21,
+            "pct": 4.8,
+            "small_sample": true
+          },
+          "government_plus_public_nonprofit": {
+            "n": 20,
+            "of": 21,
+            "pct": 95.2,
+            "small_sample": true
+          }
+        },
+        "questions_in_family": 5,
+        "question_ids": [
+          "R2-B2B-09",
+          "R2-DEN-09",
+          "R2-ECO-09",
+          "R2-LAW-09",
+          "R2-TUI-09"
+        ]
+      },
+      "complete_guide": {
+        "citations": 35,
+        "questions": 4,
+        "mix": {
+          "government": {
+            "n": 25,
+            "of": 35,
+            "pct": 71.4
+          },
+          "public_nonprofit": {
+            "n": 4,
+            "of": 35,
+            "pct": 11.4
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 35,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 35,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 6,
+            "of": 35,
+            "pct": 17.1
+          },
+          "government_plus_public_nonprofit": {
+            "n": 29,
+            "of": 35,
+            "pct": 82.9
+          }
+        },
+        "questions_in_family": 5,
+        "question_ids": [
+          "R2-B2B-07",
+          "R2-DEN-07",
+          "R2-ECO-07",
+          "R2-LAW-07",
+          "R2-TUI-07"
+        ]
+      },
+      "cost_for_my_case": {
+        "citations": 23,
+        "questions": 5,
+        "mix": {
+          "government": {
+            "n": 14,
+            "of": 23,
+            "pct": 60.9,
+            "small_sample": true
+          },
+          "public_nonprofit": {
+            "n": 1,
+            "of": 23,
+            "pct": 4.3,
+            "small_sample": true
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 23,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 23,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "commercial_media_other": {
+            "n": 8,
+            "of": 23,
+            "pct": 34.8,
+            "small_sample": true
+          },
+          "government_plus_public_nonprofit": {
+            "n": 15,
+            "of": 23,
+            "pct": 65.2,
+            "small_sample": true
+          }
+        },
+        "questions_in_family": 5,
+        "question_ids": [
+          "R2-B2B-04",
+          "R2-DEN-04",
+          "R2-ECO-04",
+          "R2-LAW-04",
+          "R2-TUI-04"
+        ]
+      },
+      "definition": {
+        "citations": 18,
+        "questions": 5,
+        "mix": {
+          "government": {
+            "n": 14,
+            "of": 18,
+            "pct": 77.8,
+            "small_sample": true
+          },
+          "public_nonprofit": {
+            "n": 3,
+            "of": 18,
+            "pct": 16.7,
+            "small_sample": true
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 18,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 18,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "commercial_media_other": {
+            "n": 1,
+            "of": 18,
+            "pct": 5.6,
+            "small_sample": true
+          },
+          "government_plus_public_nonprofit": {
+            "n": 17,
+            "of": 18,
+            "pct": 94.4,
+            "small_sample": true
+          }
+        },
+        "questions_in_family": 6,
+        "question_ids": [
+          "R2-B2B-01",
+          "R2-DEN-01",
+          "R2-DEN-10",
+          "R2-ECO-01",
+          "R2-LAW-01",
+          "R2-TUI-01"
+        ]
+      },
+      "is_x_good_review": {
+        "citations": 27,
+        "questions": 6,
+        "mix": {
+          "government": {
+            "n": 3,
+            "of": 27,
+            "pct": 11.1,
+            "small_sample": true
+          },
+          "public_nonprofit": {
+            "n": 1,
+            "of": 27,
+            "pct": 3.7,
+            "small_sample": true
+          },
+          "ugc_social": {
+            "n": 2,
+            "of": 27,
+            "pct": 7.4,
+            "small_sample": true
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 27,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "commercial_media_other": {
+            "n": 21,
+            "of": 27,
+            "pct": 77.8,
+            "small_sample": true
+          },
+          "government_plus_public_nonprofit": {
+            "n": 4,
+            "of": 27,
+            "pct": 14.8,
+            "small_sample": true
+          }
+        },
+        "questions_in_family": 6,
+        "question_ids": [
+          "R2-B2B-06",
+          "R2-DEN-06",
+          "R2-ECO-06",
+          "R2-LAW-06",
+          "R2-TUI-06",
+          "R2-TUI-10"
+        ]
+      },
+      "near_me": {
+        "citations": 30,
+        "questions": 5,
+        "mix": {
+          "government": {
+            "n": 2,
+            "of": 30,
+            "pct": 6.7
+          },
+          "public_nonprofit": {
+            "n": 0,
+            "of": 30,
+            "pct": 0.0
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 30,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 30,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 28,
+            "of": 30,
+            "pct": 93.3
+          },
+          "government_plus_public_nonprofit": {
+            "n": 2,
+            "of": 30,
+            "pct": 6.7
+          }
+        },
+        "questions_in_family": 5,
+        "question_ids": [
+          "R2-B2B-05",
+          "R2-DEN-05",
+          "R2-ECO-05",
+          "R2-LAW-05",
+          "R2-TUI-05"
+        ]
+      },
+      "rules_and_legality": {
+        "citations": 40,
+        "questions": 8,
+        "mix": {
+          "government": {
+            "n": 30,
+            "of": 40,
+            "pct": 75.0
+          },
+          "public_nonprofit": {
+            "n": 1,
+            "of": 40,
+            "pct": 2.5
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 40,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 40,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 9,
+            "of": 40,
+            "pct": 22.5
+          },
+          "government_plus_public_nonprofit": {
+            "n": 31,
+            "of": 40,
+            "pct": 77.5
+          }
+        },
+        "questions_in_family": 8,
+        "question_ids": [
+          "R2-B2B-08",
+          "R2-B2B-10",
+          "R2-DEN-08",
+          "R2-ECO-08",
+          "R2-ECO-10",
+          "R2-LAW-08",
+          "R2-LAW-10",
+          "R2-TUI-08"
+        ]
+      },
+      "statistic": {
+        "citations": 11,
+        "questions": 5,
+        "mix": {
+          "government": {
+            "n": 6,
+            "of": 11,
+            "pct": 54.5,
+            "small_sample": true
+          },
+          "public_nonprofit": {
+            "n": 1,
+            "of": 11,
+            "pct": 9.1,
+            "small_sample": true
+          },
+          "ugc_social": {
+            "n": 1,
+            "of": 11,
+            "pct": 9.1,
+            "small_sample": true
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 11,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "commercial_media_other": {
+            "n": 3,
+            "of": 11,
+            "pct": 27.3,
+            "small_sample": true
+          },
+          "government_plus_public_nonprofit": {
+            "n": 7,
+            "of": 11,
+            "pct": 63.6,
+            "small_sample": true
+          }
+        },
+        "questions_in_family": 5,
+        "question_ids": [
+          "R2-B2B-03",
+          "R2-DEN-03",
+          "R2-ECO-03",
+          "R2-LAW-03",
+          "R2-TUI-03"
+        ]
+      },
+      "step_by_step": {
+        "citations": 36,
+        "questions": 5,
+        "mix": {
+          "government": {
+            "n": 26,
+            "of": 36,
+            "pct": 72.2
+          },
+          "public_nonprofit": {
+            "n": 8,
+            "of": 36,
+            "pct": 22.2
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 36,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 36,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 2,
+            "of": 36,
+            "pct": 5.6
+          },
+          "government_plus_public_nonprofit": {
+            "n": 34,
+            "of": 36,
+            "pct": 94.4
+          }
+        },
+        "questions_in_family": 5,
+        "question_ids": [
+          "R2-B2B-02",
+          "R2-DEN-02",
+          "R2-ECO-02",
+          "R2-LAW-02",
+          "R2-TUI-02"
+        ]
+      }
+    }
+  },
+  "site_type_mix_by_language": {
+    "r1_chatgpt": {
+      "en": {
+        "citations": 274,
+        "questions": 53,
+        "mix": {
+          "government": {
+            "n": 85,
+            "of": 274,
+            "pct": 31.0
+          },
+          "public_nonprofit": {
+            "n": 14,
+            "of": 274,
+            "pct": 5.1
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 274,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 274,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 175,
+            "of": 274,
+            "pct": 63.9
+          },
+          "government_plus_public_nonprofit": {
+            "n": 99,
+            "of": 274,
+            "pct": 36.1
+          }
+        }
+      },
+      "zh": {
+        "citations": 33,
+        "questions": 6,
+        "mix": {
+          "government": {
+            "n": 17,
+            "of": 33,
+            "pct": 51.5
+          },
+          "public_nonprofit": {
+            "n": 1,
+            "of": 33,
+            "pct": 3.0
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 33,
+            "pct": 0.0
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 33,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 15,
+            "of": 33,
+            "pct": 45.5
+          },
+          "government_plus_public_nonprofit": {
+            "n": 18,
+            "of": 33,
+            "pct": 54.5
+          }
+        }
+      }
+    },
+    "r1_google_ai_mode": {
+      "en": {
+        "citations": 188,
+        "questions": 49,
+        "mix": {
+          "government": {
+            "n": 15,
+            "of": 188,
+            "pct": 8.0
+          },
+          "public_nonprofit": {
+            "n": 3,
+            "of": 188,
+            "pct": 1.6
+          },
+          "ugc_social": {
+            "n": 29,
+            "of": 188,
+            "pct": 15.4
+          },
+          "google_internal": {
+            "n": 16,
+            "of": 188,
+            "pct": 8.5
+          },
+          "commercial_media_other": {
+            "n": 125,
+            "of": 188,
+            "pct": 66.5
+          },
+          "government_plus_public_nonprofit": {
+            "n": 18,
+            "of": 188,
+            "pct": 9.6
+          }
+        }
+      },
+      "zh": {
+        "citations": 31,
+        "questions": 6,
+        "mix": {
+          "government": {
+            "n": 7,
+            "of": 31,
+            "pct": 22.6
+          },
+          "public_nonprofit": {
+            "n": 2,
+            "of": 31,
+            "pct": 6.5
+          },
+          "ugc_social": {
+            "n": 1,
+            "of": 31,
+            "pct": 3.2
+          },
+          "google_internal": {
+            "n": 1,
+            "of": 31,
+            "pct": 3.2
+          },
+          "commercial_media_other": {
+            "n": 20,
+            "of": 31,
+            "pct": 64.5
+          },
+          "government_plus_public_nonprofit": {
+            "n": 9,
+            "of": 31,
+            "pct": 29.0
+          }
+        }
+      }
+    },
+    "r2_chatgpt": {
+      "en": {
+        "citations": 219,
+        "questions": 42,
+        "mix": {
+          "government": {
+            "n": 118,
+            "of": 219,
+            "pct": 53.9
+          },
+          "public_nonprofit": {
+            "n": 20,
+            "of": 219,
+            "pct": 9.1
+          },
+          "ugc_social": {
+            "n": 3,
+            "of": 219,
+            "pct": 1.4
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 219,
+            "pct": 0.0
+          },
+          "commercial_media_other": {
+            "n": 78,
+            "of": 219,
+            "pct": 35.6
+          },
+          "government_plus_public_nonprofit": {
+            "n": 138,
+            "of": 219,
+            "pct": 63.0
+          }
+        }
+      },
+      "zh": {
+        "citations": 22,
+        "questions": 5,
+        "mix": {
+          "government": {
+            "n": 20,
+            "of": 22,
+            "pct": 90.9,
+            "small_sample": true
+          },
+          "public_nonprofit": {
+            "n": 1,
+            "of": 22,
+            "pct": 4.5,
+            "small_sample": true
+          },
+          "ugc_social": {
+            "n": 0,
+            "of": 22,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "google_internal": {
+            "n": 0,
+            "of": 22,
+            "pct": 0.0,
+            "small_sample": true
+          },
+          "commercial_media_other": {
+            "n": 1,
+            "of": 22,
+            "pct": 4.5,
+            "small_sample": true
+          },
+          "government_plus_public_nonprofit": {
+            "n": 21,
+            "of": 22,
+            "pct": 95.5,
+            "small_sample": true
+          }
+        }
+      }
+    }
+  },
+  "engine_overlap_r1": {
+    "all_industries": {
+      "questions": 60,
+      "questions_both_engines_cited": 54,
+      "questions_sharing_at_least_one_url": {
+        "n": 18,
+        "of": 54,
+        "pct": 33.3
+      },
+      "per_question_urls_shared": {
+        "n": 19,
+        "of": 507,
+        "pct": 3.7
+      },
+      "per_question_reg_domains_shared": {
+        "n": 31,
+        "of": 403,
+        "pct": 7.7
+      },
+      "set_level_reg_domains_cited_by_both": {
+        "n": 27,
+        "of": 275,
+        "pct": 9.8
+      },
+      "site_types_of_domains_cited_by_both": {
+        "commercial_media_other": 19,
+        "government": 7,
+        "public_nonprofit": 1
+      }
+    },
+    "dental_aesthetics": {
+      "questions": 12,
+      "questions_both_engines_cited": 12,
+      "questions_sharing_at_least_one_url": {
+        "n": 6,
+        "of": 12,
+        "pct": 50.0,
+        "small_sample": true
+      },
+      "per_question_urls_shared": {
+        "n": 6,
+        "of": 96,
+        "pct": 6.2
+      },
+      "per_question_reg_domains_shared": {
+        "n": 7,
+        "of": 81,
+        "pct": 8.6
+      },
+      "set_level_reg_domains_cited_by_both": {
+        "n": 6,
+        "of": 60,
+        "pct": 10.0
+      },
+      "set_level_shared_domains": [
+        "advanceddental.co",
+        "ask.gov.sg",
+        "cpf.gov.sg",
+        "singhealth.com.sg",
+        "smc.gov.sg",
+        "trustdentalsurgery.com"
+      ]
+    },
+    "family_law": {
+      "questions": 12,
+      "questions_both_engines_cited": 12,
+      "questions_sharing_at_least_one_url": {
+        "n": 5,
+        "of": 12,
+        "pct": 41.7,
+        "small_sample": true
+      },
+      "per_question_urls_shared": {
+        "n": 6,
+        "of": 106,
+        "pct": 5.7
+      },
+      "per_question_reg_domains_shared": {
+        "n": 9,
+        "of": 78,
+        "pct": 11.5
+      },
+      "set_level_reg_domains_cited_by_both": {
+        "n": 7,
+        "of": 44,
+        "pct": 15.9
+      },
+      "set_level_shared_domains": [
+        "ask.gov.sg",
+        "judiciary.gov.sg",
+        "life.gov.sg",
+        "msf.gov.sg",
+        "pkwalaw.com",
+        "singaporelegaladvice.com",
+        "yeolaw.com.sg"
+      ]
+    },
+    "tuition_education": {
+      "questions": 12,
+      "questions_both_engines_cited": 9,
+      "questions_sharing_at_least_one_url": {
+        "n": 6,
+        "of": 9,
+        "pct": 66.7,
+        "small_sample": true
+      },
+      "per_question_urls_shared": {
+        "n": 6,
+        "of": 116,
+        "pct": 5.2
+      },
+      "per_question_reg_domains_shared": {
+        "n": 8,
+        "of": 95,
+        "pct": 8.4
+      },
+      "set_level_reg_domains_cited_by_both": {
+        "n": 7,
+        "of": 76,
+        "pct": 9.2
+      },
+      "set_level_shared_domains": [
+        "codinglab.com.sg",
+        "edufirst.com.sg",
+        "ibtuition.sg",
+        "myskillsfuture.gov.sg",
+        "thelearninglab.com.sg",
+        "tutorbee.sg",
+        "zenitheducationstudio.com"
+      ]
+    },
+    "b2b_saas": {
+      "questions": 12,
+      "questions_both_engines_cited": 11,
+      "questions_sharing_at_least_one_url": {
+        "n": 1,
+        "of": 11,
+        "pct": 9.1,
+        "small_sample": true
+      },
+      "per_question_urls_shared": {
+        "n": 1,
+        "of": 94,
+        "pct": 1.1
+      },
+      "per_question_reg_domains_shared": {
+        "n": 6,
+        "of": 71,
+        "pct": 8.5
+      },
+      "set_level_reg_domains_cited_by_both": {
+        "n": 6,
+        "of": 53,
+        "pct": 11.3
+      },
+      "set_level_shared_domains": [
+        "freshworks.com",
+        "gusto.com",
+        "hubspot.com",
+        "intuit.com",
+        "monday.com",
+        "rippling.com"
+      ]
+    },
+    "ecommerce": {
+      "questions": 12,
+      "questions_both_engines_cited": 10,
+      "questions_sharing_at_least_one_url": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0,
+        "small_sample": true
+      },
+      "per_question_urls_shared": {
+        "n": 0,
+        "of": 95,
+        "pct": 0.0
+      },
+      "per_question_reg_domains_shared": {
+        "n": 1,
+        "of": 78,
+        "pct": 1.3
+      },
+      "set_level_reg_domains_cited_by_both": {
+        "n": 2,
+        "of": 58,
+        "pct": 3.4
+      },
+      "set_level_shared_domains": [
+        "adidas.com.sg",
+        "mothercare.com.sg"
+      ]
+    },
+    "note": "Round 1 only (round 2 did not run Google AI Mode). URLs compared as exact strings (as published, with utm_source=openai already removed); domains are registered domains. 'Per question' compares the two engines' answers to the same question and sums over questions; 'set level' compares all domains each engine cited across the question set."
+  },
+  "top_reg_domains_by_industry": {
+    "note": "Ranked by number of distinct questions that cited the domain, then by citations. Each industry has 12 round-1 and 10 round-2 questions, so these are small counts. The dataset lists these domains publicly; appearing here is a count from one night, not a rating of any business.",
+    "legs": {
+      "r1_chatgpt": {
+        "dental_aesthetics": [
+          {
+            "reg_domain": "moh.gov.sg",
+            "site_type": "government",
+            "questions_citing": 7,
+            "citations": 11
+          },
+          {
+            "reg_domain": "singhealth.com.sg",
+            "site_type": "public_nonprofit",
+            "questions_citing": 5,
+            "citations": 5
+          },
+          {
+            "reg_domain": "ask.gov.sg",
+            "site_type": "government",
+            "questions_citing": 3,
+            "citations": 4
+          },
+          {
+            "reg_domain": "advanceddental.co",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "nea.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "sdc.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "cpf.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 3
+          },
+          {
+            "reg_domain": "aad.org",
+            "site_type": "public_nonprofit",
+            "questions_citing": 1,
+            "citations": 1
+          }
+        ],
+        "family_law": [
+          {
+            "reg_domain": "judiciary.gov.sg",
+            "site_type": "government",
+            "questions_citing": 10,
+            "citations": 21
+          },
+          {
+            "reg_domain": "ask.gov.sg",
+            "site_type": "government",
+            "questions_citing": 5,
+            "citations": 11
+          },
+          {
+            "reg_domain": "agc.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 4
+          },
+          {
+            "reg_domain": "msf.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 3
+          },
+          {
+            "reg_domain": "life.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "doylesguide.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "chambers.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "cpf.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 1
+          }
+        ],
+        "tuition_education": [
+          {
+            "reg_domain": "tutorbee.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 4,
+            "citations": 4
+          },
+          {
+            "reg_domain": "thelearninglab.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 3,
+            "citations": 3
+          },
+          {
+            "reg_domain": "sgtuitionrates.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 4
+          },
+          {
+            "reg_domain": "channelnewsasia.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "mindstretcher.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "zenitheducationstudio.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "myskillsfuture.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 5
+          },
+          {
+            "reg_domain": "180.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 2
+          }
+        ],
+        "b2b_saas": [
+          {
+            "reg_domain": "hubspot.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 4,
+            "citations": 6
+          },
+          {
+            "reg_domain": "zoho.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 3,
+            "citations": 3
+          },
+          {
+            "reg_domain": "zendesk.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 5
+          },
+          {
+            "reg_domain": "freshworks.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "helpscout.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "monday.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "salesforce.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "intuit.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 3
+          }
+        ],
+        "ecommerce": [
+          {
+            "reg_domain": "dyson.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 3,
+            "citations": 4
+          },
+          {
+            "reg_domain": "nea.gov.sg",
+            "site_type": "government",
+            "questions_citing": 3,
+            "citations": 3
+          },
+          {
+            "reg_domain": "decathlon.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 5
+          },
+          {
+            "reg_domain": "mi.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 3
+          },
+          {
+            "reg_domain": "adidas.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "hatchery.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "home-appliances.philips",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "originmattress.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          }
+        ]
+      },
+      "r1_google_ai_mode": {
+        "dental_aesthetics": [
+          {
+            "reg_domain": "trustdentalsurgery.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 3,
+            "citations": 4
+          },
+          {
+            "reg_domain": "nuffielddental.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 3,
+            "citations": 3
+          },
+          {
+            "reg_domain": "google.com",
+            "site_type": "google_internal",
+            "questions_citing": 2,
+            "citations": 4
+          },
+          {
+            "reg_domain": "sinceredental.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "singhealth.com.sg",
+            "site_type": "public_nonprofit",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "estheclinic.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 4
+          },
+          {
+            "reg_domain": "smc.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "8world.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          }
+        ],
+        "family_law": [
+          {
+            "reg_domain": "judiciary.gov.sg",
+            "site_type": "government",
+            "questions_citing": 5,
+            "citations": 8
+          },
+          {
+            "reg_domain": "pkwalaw.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 5,
+            "citations": 5
+          },
+          {
+            "reg_domain": "awlaw.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 4,
+            "citations": 4
+          },
+          {
+            "reg_domain": "irblaw.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 4,
+            "citations": 4
+          },
+          {
+            "reg_domain": "msf.gov.sg",
+            "site_type": "government",
+            "questions_citing": 3,
+            "citations": 4
+          },
+          {
+            "reg_domain": "populuslaw.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 3,
+            "citations": 3
+          },
+          {
+            "reg_domain": "bestdivorcelawyer.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "yeolaw.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          }
+        ],
+        "tuition_education": [
+          {
+            "reg_domain": "singaporetuitionteachers.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 4,
+            "citations": 6
+          },
+          {
+            "reg_domain": "smiletutor.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 3
+          },
+          {
+            "reg_domain": "ancourage.academy",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "edufirst.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "facebook.com",
+            "site_type": "ugc_social",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "thesingaporesyllabus.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "tutopiya.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "tutorbee.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          }
+        ],
+        "b2b_saas": [
+          {
+            "reg_domain": "youtube.com",
+            "site_type": "ugc_social",
+            "questions_citing": 5,
+            "citations": 9
+          },
+          {
+            "reg_domain": "reddit.com",
+            "site_type": "ugc_social",
+            "questions_citing": 4,
+            "citations": 4
+          },
+          {
+            "reg_domain": "linkedin.com",
+            "site_type": "ugc_social",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "hubspot.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 3
+          },
+          {
+            "reg_domain": "airwallex.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "appseconnect.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "bridgeapp.ai",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "business.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          }
+        ],
+        "ecommerce": [
+          {
+            "reg_domain": "google.com",
+            "site_type": "google_internal",
+            "questions_citing": 6,
+            "citations": 12
+          },
+          {
+            "reg_domain": "youtube.com",
+            "site_type": "ugc_social",
+            "questions_citing": 2,
+            "citations": 4
+          },
+          {
+            "reg_domain": "reddit.com",
+            "site_type": "ugc_social",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "adidas.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "hardwarezone.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "lura.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "mothercare.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "runninglab.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          }
+        ]
+      },
+      "r2_chatgpt": {
+        "dental_aesthetics": [
+          {
+            "reg_domain": "moh.gov.sg",
+            "site_type": "government",
+            "questions_citing": 5,
+            "citations": 6
+          },
+          {
+            "reg_domain": "cpf.gov.sg",
+            "site_type": "government",
+            "questions_citing": 3,
+            "citations": 5
+          },
+          {
+            "reg_domain": "fda.gov",
+            "site_type": "government",
+            "questions_citing": 3,
+            "citations": 3
+          },
+          {
+            "reg_domain": "invisalign.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 4
+          },
+          {
+            "reg_domain": "aaoinfo.org",
+            "site_type": "public_nonprofit",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "healthhub.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "qandm.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "aomss.org.sg",
+            "site_type": "public_nonprofit",
+            "questions_citing": 1,
+            "citations": 1
+          }
+        ],
+        "family_law": [
+          {
+            "reg_domain": "judiciary.gov.sg",
+            "site_type": "government",
+            "questions_citing": 7,
+            "citations": 28
+          },
+          {
+            "reg_domain": "agc.gov.sg",
+            "site_type": "government",
+            "questions_citing": 4,
+            "citations": 8
+          },
+          {
+            "reg_domain": "cpf.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 3
+          },
+          {
+            "reg_domain": "mlaw.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "msf.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "pkwalaw.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "ask.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "hdb.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 2
+          }
+        ],
+        "tuition_education": [
+          {
+            "reg_domain": "moe.gov.sg",
+            "site_type": "government",
+            "questions_citing": 3,
+            "citations": 8
+          },
+          {
+            "reg_domain": "moe.edu.sg",
+            "site_type": "public_nonprofit",
+            "questions_citing": 2,
+            "citations": 8
+          },
+          {
+            "reg_domain": "parliamentpal.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 3
+          },
+          {
+            "reg_domain": "seab.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 3
+          },
+          {
+            "reg_domain": "go.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "kiasuparents.com",
+            "site_type": "ugc_social",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "mavistutorial.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "thephysicscafe.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 2
+          }
+        ],
+        "b2b_saas": [
+          {
+            "reg_domain": "iras.gov.sg",
+            "site_type": "government",
+            "questions_citing": 5,
+            "citations": 8
+          },
+          {
+            "reg_domain": "cpf.gov.sg",
+            "site_type": "government",
+            "questions_citing": 3,
+            "citations": 13
+          },
+          {
+            "reg_domain": "mom.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 4
+          },
+          {
+            "reg_domain": "xero.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 3
+          },
+          {
+            "reg_domain": "imda.gov.sg",
+            "site_type": "government",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "talenox.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 2,
+            "citations": 2
+          },
+          {
+            "reg_domain": "hubspot.com",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 6
+          },
+          {
+            "reg_domain": "pdpc.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 4
+          }
+        ],
+        "ecommerce": [
+          {
+            "reg_domain": "lta.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 3
+          },
+          {
+            "reg_domain": "dyson.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "judiciary.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "mti.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 2
+          },
+          {
+            "reg_domain": "absolutebedding.com.sg",
+            "site_type": "commercial_media_other",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "ask.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "case.org.sg",
+            "site_type": "public_nonprofit",
+            "questions_citing": 1,
+            "citations": 1
+          },
+          {
+            "reg_domain": "ccs.gov.sg",
+            "site_type": "government",
+            "questions_citing": 1,
+            "citations": 1
+          }
+        ]
+      }
+    }
+  },
+  "recurring_domains_within_industry": {
+    "note": "A domain cited in two or more different questions of the same industry and leg.",
+    "legs": {
+      "r1_chatgpt": {
+        "dental_aesthetics": {
+          "distinct_reg_domains": 28,
+          "domains_cited_in_2plus_questions": 6,
+          "citations_going_to_those_domains": {
+            "n": 26,
+            "of": 50,
+            "pct": 52.0
+          },
+          "site_types_of_those_domains": {
+            "commercial_media_other": 1,
+            "government": 4,
+            "public_nonprofit": 1
+          }
+        },
+        "family_law": {
+          "distinct_reg_domains": 23,
+          "domains_cited_in_2plus_questions": 5,
+          "citations_going_to_those_domains": {
+            "n": 41,
+            "of": 60,
+            "pct": 68.3
+          },
+          "site_types_of_those_domains": {
+            "government": 5
+          }
+        },
+        "tuition_education": {
+          "distinct_reg_domains": 55,
+          "domains_cited_in_2plus_questions": 6,
+          "citations_going_to_those_domains": {
+            "n": 17,
+            "of": 74,
+            "pct": 23.0
+          },
+          "site_types_of_those_domains": {
+            "commercial_media_other": 6
+          }
+        },
+        "b2b_saas": {
+          "distinct_reg_domains": 33,
+          "domains_cited_in_2plus_questions": 7,
+          "citations_going_to_those_domains": {
+            "n": 22,
+            "of": 55,
+            "pct": 40.0
+          },
+          "site_types_of_those_domains": {
+            "commercial_media_other": 7
+          }
+        },
+        "ecommerce": {
+          "distinct_reg_domains": 48,
+          "domains_cited_in_2plus_questions": 10,
+          "citations_going_to_those_domains": {
+            "n": 27,
+            "of": 68,
+            "pct": 39.7
+          },
+          "site_types_of_those_domains": {
+            "commercial_media_other": 9,
+            "government": 1
+          }
+        }
+      },
+      "r1_google_ai_mode": {
+        "dental_aesthetics": {
+          "distinct_reg_domains": 38,
+          "domains_cited_in_2plus_questions": 5,
+          "citations_going_to_those_domains": {
+            "n": 15,
+            "of": 52,
+            "pct": 28.8
+          },
+          "site_types_of_those_domains": {
+            "commercial_media_other": 3,
+            "google_internal": 1,
+            "public_nonprofit": 1
+          }
+        },
+        "family_law": {
+          "distinct_reg_domains": 28,
+          "domains_cited_in_2plus_questions": 8,
+          "citations_going_to_those_domains": {
+            "n": 32,
+            "of": 52,
+            "pct": 61.5
+          },
+          "site_types_of_those_domains": {
+            "commercial_media_other": 6,
+            "government": 2
+          }
+        },
+        "tuition_education": {
+          "distinct_reg_domains": 28,
+          "domains_cited_in_2plus_questions": 9,
+          "citations_going_to_those_domains": {
+            "n": 23,
+            "of": 48,
+            "pct": 47.9
+          },
+          "site_types_of_those_domains": {
+            "commercial_media_other": 8,
+            "ugc_social": 1
+          }
+        },
+        "b2b_saas": {
+          "distinct_reg_domains": 26,
+          "domains_cited_in_2plus_questions": 3,
+          "citations_going_to_those_domains": {
+            "n": 15,
+            "of": 40,
+            "pct": 37.5
+          },
+          "site_types_of_those_domains": {
+            "ugc_social": 3
+          }
+        },
+        "ecommerce": {
+          "distinct_reg_domains": 12,
+          "domains_cited_in_2plus_questions": 3,
+          "citations_going_to_those_domains": {
+            "n": 18,
+            "of": 27,
+            "pct": 66.7,
+            "small_sample": true
+          },
+          "site_types_of_those_domains": {
+            "google_internal": 1,
+            "ugc_social": 2
+          }
+        }
+      },
+      "r2_chatgpt": {
+        "dental_aesthetics": {
+          "distinct_reg_domains": 26,
+          "domains_cited_in_2plus_questions": 3,
+          "citations_going_to_those_domains": {
+            "n": 14,
+            "of": 43,
+            "pct": 32.6
+          },
+          "site_types_of_those_domains": {
+            "government": 3
+          }
+        },
+        "family_law": {
+          "distinct_reg_domains": 18,
+          "domains_cited_in_2plus_questions": 6,
+          "citations_going_to_those_domains": {
+            "n": 45,
+            "of": 59,
+            "pct": 76.3
+          },
+          "site_types_of_those_domains": {
+            "commercial_media_other": 1,
+            "government": 5
+          }
+        },
+        "tuition_education": {
+          "distinct_reg_domains": 22,
+          "domains_cited_in_2plus_questions": 4,
+          "citations_going_to_those_domains": {
+            "n": 22,
+            "of": 44,
+            "pct": 50.0
+          },
+          "site_types_of_those_domains": {
+            "commercial_media_other": 1,
+            "government": 2,
+            "public_nonprofit": 1
+          }
+        },
+        "b2b_saas": {
+          "distinct_reg_domains": 26,
+          "domains_cited_in_2plus_questions": 6,
+          "citations_going_to_those_domains": {
+            "n": 32,
+            "of": 61,
+            "pct": 52.5
+          },
+          "site_types_of_those_domains": {
+            "commercial_media_other": 2,
+            "government": 4
+          }
+        },
+        "ecommerce": {
+          "distinct_reg_domains": 29,
+          "domains_cited_in_2plus_questions": 0,
+          "citations_going_to_those_domains": {
+            "n": 0,
+            "of": 34,
+            "pct": 0.0
+          },
+          "site_types_of_those_domains": {}
+        }
+      }
+    }
+  },
+  "first_citation_site_type": {
+    "r1_chatgpt": {
+      "citations": 59,
+      "questions": 59,
+      "mix": {
+        "government": {
+          "n": 16,
+          "of": 59,
+          "pct": 27.1
+        },
+        "public_nonprofit": {
+          "n": 5,
+          "of": 59,
+          "pct": 8.5
+        },
+        "ugc_social": {
+          "n": 0,
+          "of": 59,
+          "pct": 0.0
+        },
+        "google_internal": {
+          "n": 0,
+          "of": 59,
+          "pct": 0.0
+        },
+        "commercial_media_other": {
+          "n": 38,
+          "of": 59,
+          "pct": 64.4
+        },
+        "government_plus_public_nonprofit": {
+          "n": 21,
+          "of": 59,
+          "pct": 35.6
+        }
+      }
+    },
+    "r1_google_ai_mode": {
+      "citations": 55,
+      "questions": 55,
+      "mix": {
+        "government": {
+          "n": 4,
+          "of": 55,
+          "pct": 7.3
+        },
+        "public_nonprofit": {
+          "n": 2,
+          "of": 55,
+          "pct": 3.6
+        },
+        "ugc_social": {
+          "n": 10,
+          "of": 55,
+          "pct": 18.2
+        },
+        "google_internal": {
+          "n": 5,
+          "of": 55,
+          "pct": 9.1
+        },
+        "commercial_media_other": {
+          "n": 34,
+          "of": 55,
+          "pct": 61.8
+        },
+        "government_plus_public_nonprofit": {
+          "n": 6,
+          "of": 55,
+          "pct": 10.9
+        }
+      }
+    },
+    "r2_chatgpt": {
+      "citations": 47,
+      "questions": 47,
+      "mix": {
+        "government": {
+          "n": 26,
+          "of": 47,
+          "pct": 55.3
+        },
+        "public_nonprofit": {
+          "n": 2,
+          "of": 47,
+          "pct": 4.3
+        },
+        "ugc_social": {
+          "n": 1,
+          "of": 47,
+          "pct": 2.1
+        },
+        "google_internal": {
+          "n": 0,
+          "of": 47,
+          "pct": 0.0
+        },
+        "commercial_media_other": {
+          "n": 18,
+          "of": 47,
+          "pct": 38.3
+        },
+        "government_plus_public_nonprofit": {
+          "n": 28,
+          "of": 47,
+          "pct": 59.6
+        }
+      }
+    },
+    "note": "Site type of the citation in position 1 of each answer. ChatGPT position = order of first annotation in the answer text; AI Mode position = order of the returned source list."
+  },
+  "forum_and_social": {
+    "r1_chatgpt": {
+      "share": {
+        "n": 0,
+        "of": 307,
+        "pct": 0.0
+      },
+      "by_reg_domain": {},
+      "by_industry": {},
+      "questions": []
+    },
+    "r1_google_ai_mode": {
+      "share": {
+        "n": 30,
+        "of": 219,
+        "pct": 13.7
+      },
+      "by_reg_domain": {
+        "youtube.com": 13,
+        "reddit.com": 10,
+        "facebook.com": 4,
+        "linkedin.com": 2,
+        "medium.com": 1
+      },
+      "by_industry": {
+        "b2b_saas": 16,
+        "dental_aesthetics": 2,
+        "ecommerce": 6,
+        "family_law": 1,
+        "tuition_education": 5
+      },
+      "questions": [
+        "R1-B2B-01",
+        "R1-B2B-02",
+        "R1-B2B-04",
+        "R1-B2B-05",
+        "R1-B2B-07",
+        "R1-B2B-09",
+        "R1-B2B-10",
+        "R1-B2B-11",
+        "R1-DEN-05",
+        "R1-DEN-12",
+        "R1-ECO-02",
+        "R1-ECO-05",
+        "R1-ECO-07",
+        "R1-LAW-09",
+        "R1-TUI-07",
+        "R1-TUI-08"
+      ]
+    },
+    "r2_chatgpt": {
+      "share": {
+        "n": 3,
+        "of": 241,
+        "pct": 1.2
+      },
+      "by_reg_domain": {
+        "kiasuparents.com": 2,
+        "scribd.com": 1
+      },
+      "by_industry": {
+        "b2b_saas": 1,
+        "tuition_education": 2
+      },
+      "questions": [
+        "R2-B2B-03",
+        "R2-TUI-06"
+      ]
+    },
+    "r2_rerun_supplementary": {
+      "citations": 1,
+      "of": 137,
+      "questions": [
+        "R2-DEN-06"
+      ],
+      "reg_domains": [
+        "reddit.com"
+      ]
+    }
+  },
+  "repeat_ask_stability_r2": {
+    "note": "30 round-2 questions (dental, B2B, e-commerce) asked a second time minutes later (run r2_rerun, supplementary). Same model, tool and location.",
+    "questions": 30,
+    "urls_repeated": {
+      "n": 53,
+      "of": 222,
+      "pct": 23.9
+    },
+    "reg_domains_repeated": {
+      "n": 64,
+      "of": 146,
+      "pct": 43.8
+    },
+    "questions_with_identical_url_set": {
+      "n": 1,
+      "of": 30,
+      "pct": 3.3
+    },
+    "by_industry": {
+      "b2b_saas": {
+        "urls_repeated": {
+          "n": 19,
+          "of": 94,
+          "pct": 20.2
+        },
+        "reg_domains_repeated": {
+          "n": 25,
+          "of": 49,
+          "pct": 51.0
+        }
+      },
+      "dental_aesthetics": {
+        "urls_repeated": {
+          "n": 15,
+          "of": 76,
+          "pct": 19.7
+        },
+        "reg_domains_repeated": {
+          "n": 21,
+          "of": 55,
+          "pct": 38.2
+        }
+      },
+      "ecommerce": {
+        "urls_repeated": {
+          "n": 19,
+          "of": 52,
+          "pct": 36.5
+        },
+        "reg_domains_repeated": {
+          "n": 18,
+          "of": 42,
+          "pct": 42.9
+        }
+      }
+    },
+    "site_type_mix_official_run": {
+      "citations": 138,
+      "questions": 28,
+      "mix": {
+        "government": {
+          "n": 72,
+          "of": 138,
+          "pct": 52.2
+        },
+        "public_nonprofit": {
+          "n": 11,
+          "of": 138,
+          "pct": 8.0
+        },
+        "ugc_social": {
+          "n": 1,
+          "of": 138,
+          "pct": 0.7
+        },
+        "google_internal": {
+          "n": 0,
+          "of": 138,
+          "pct": 0.0
+        },
+        "commercial_media_other": {
+          "n": 54,
+          "of": 138,
+          "pct": 39.1
+        },
+        "government_plus_public_nonprofit": {
+          "n": 83,
+          "of": 138,
+          "pct": 60.1
+        }
+      }
+    },
+    "site_type_mix_second_ask": {
+      "citations": 137,
+      "questions": 29,
+      "mix": {
+        "government": {
+          "n": 66,
+          "of": 137,
+          "pct": 48.2
+        },
+        "public_nonprofit": {
+          "n": 14,
+          "of": 137,
+          "pct": 10.2
+        },
+        "ugc_social": {
+          "n": 1,
+          "of": 137,
+          "pct": 0.7
+        },
+        "google_internal": {
+          "n": 0,
+          "of": 137,
+          "pct": 0.0
+        },
+        "commercial_media_other": {
+          "n": 56,
+          "of": 137,
+          "pct": 40.9
+        },
+        "government_plus_public_nonprofit": {
+          "n": 80,
+          "of": 137,
+          "pct": 58.4
+        }
+      }
+    }
+  },
+  "dental_page_types": {
+    "r1_chatgpt": {
+      "citations": 50,
+      "labelled": 50,
+      "top_page_types": [
+        {
+          "page_type_id": "pt06",
+          "name_en": "One question, one page",
+          "n": 7,
+          "of": 50,
+          "pct": 14.0
+        },
+        {
+          "page_type_id": "pt12",
+          "name_en": "Definition page",
+          "n": 7,
+          "of": 50,
+          "pct": 14.0
+        },
+        {
+          "page_type_id": "pt02",
+          "name_en": "Price guide page",
+          "n": 6,
+          "of": 50,
+          "pct": 12.0
+        },
+        {
+          "page_type_id": "pt01",
+          "name_en": "Single-service price page",
+          "n": 5,
+          "of": 50,
+          "pct": 10.0
+        },
+        {
+          "page_type_id": "pt17",
+          "name_en": "Subsidy and limit rules page",
+          "n": 5,
+          "of": 50,
+          "pct": 10.0
+        },
+        {
+          "page_type_id": "pt07",
+          "name_en": "Eligibility and process page",
+          "n": 3,
+          "of": 50,
+          "pct": 6.0
+        }
+      ]
+    },
+    "r1_google_ai_mode": {
+      "citations": 52,
+      "labelled": 52,
+      "top_page_types": [
+        {
+          "page_type_id": "pt02",
+          "name_en": "Price guide page",
+          "n": 16,
+          "of": 52,
+          "pct": 30.8
+        },
+        {
+          "page_type_id": "pt01",
+          "name_en": "Single-service price page",
+          "n": 7,
+          "of": 52,
+          "pct": 13.5
+        },
+        {
+          "page_type_id": "booking",
+          "name_en": "Booking product page (label outside the 46 types)",
+          "n": 6,
+          "of": 52,
+          "pct": 11.5
+        },
+        {
+          "page_type_id": "pt04",
+          "name_en": "Comparison page (A vs B)",
+          "n": 5,
+          "of": 52,
+          "pct": 9.6
+        },
+        {
+          "page_type_id": "gcard",
+          "name_en": "Google internal card (label outside the 46 types)",
+          "n": 4,
+          "of": 52,
+          "pct": 7.7
+        },
+        {
+          "page_type_id": "pt08",
+          "name_en": "Remedy and second-opinion page",
+          "n": 3,
+          "of": 52,
+          "pct": 5.8
+        }
+      ]
+    },
+    "r2_chatgpt": {
+      "citations": 43,
+      "labelled": 43,
+      "top_page_types": [
+        {
+          "page_type_id": "pt12",
+          "name_en": "Definition page",
+          "n": 9,
+          "of": 43,
+          "pct": 20.9
+        },
+        {
+          "page_type_id": "pt06",
+          "name_en": "One question, one page",
+          "n": 6,
+          "of": 43,
+          "pct": 14.0
+        },
+        {
+          "page_type_id": "maker",
+          "name_en": "Manufacturer / brand product page (label outside the 46 types)",
+          "n": 4,
+          "of": 43,
+          "pct": 9.3
+        },
+        {
+          "page_type_id": "pt32",
+          "name_en": "Device and product regulatory documents",
+          "n": 4,
+          "of": 43,
+          "pct": 9.3
+        },
+        {
+          "page_type_id": "pt10",
+          "name_en": "Regulatory obligations and penalties page",
+          "n": 2,
+          "of": 43,
+          "pct": 4.7
+        },
+        {
+          "page_type_id": "pt11",
+          "name_en": "Store / branch page",
+          "n": 2,
+          "of": 43,
+          "pct": 4.7
+        }
+      ]
+    },
+    "note": "Per-citation page types exist only for the dental and aesthetics industry (hand-labelled by the dataset authors). Other industries have no per-citation page type, so do not generalise these shares to them."
+  },
+  "page_type_catalogue": {
+    "types": 46,
+    "by_evidence_tier": {
+      "A": 9,
+      "B": 33,
+      "C": 4
+    },
+    "tier_meaning": {
+      "A": "measured on both engines in round 1",
+      "B": "measured on ChatGPT only in round 2",
+      "C": "seen only in an outside teardown, not measured"
+    },
+    "by_family": {
+      "Commentary": 3,
+      "Entity and product facts": 8,
+      "Price": 8,
+      "Primary sources": 7,
+      "Questions and rules": 12,
+      "Selection and reputation": 8
+    },
+    "note": "Catalogue n values in page_types.csv mix units (see the dataset's stats.md section 2) and are not used as numbers here."
+  },
+  "cited_page_teardowns_r1": {
+    "note": "92 cited pages from round 1, annotated one by one by the dataset authors (an AI-assisted teardown, not individually re-checked by a person). A sample of cited pages, not all 474 distinct URLs, and the dataset does not describe it as random. Quote positions are estimated by eye as a share of page length. Owner labels are the annotators' free-text notes mapped by prefix: business_own_site = a page on a business's own site (the annotators' 'brand's own site', 'peer provider' and 'local retailer' labels: clinics, law firms, tuition centres and agencies, software vendors, brands, retailers); third_party_media_or_directory = media, review, ranking, directory and comparison-platform sites; government_or_public = government and public healthcare.",
+    "all": {
+      "pages": 92,
+      "owner": {
+        "business_own_site": {
+          "n": 63,
+          "of": 92,
+          "pct": 68.5
+        },
+        "third_party_media_or_directory": {
+          "n": 16,
+          "of": 92,
+          "pct": 17.4
+        },
+        "government_or_public": {
+          "n": 13,
+          "of": 92,
+          "pct": 14.1
+        }
+      },
+      "page_kind_of_business_own_site_pages": {
+        "article": {
+          "n": 24,
+          "of": 63,
+          "pct": 38.1
+        },
+        "product_or_service_detail_page": {
+          "n": 22,
+          "of": 63,
+          "pct": 34.9
+        },
+        "comparison": {
+          "n": 5,
+          "of": 63,
+          "pct": 7.9
+        },
+        "best_list": {
+          "n": 4,
+          "of": 63,
+          "pct": 6.3
+        },
+        "profile_page": {
+          "n": 4,
+          "of": 63,
+          "pct": 6.3
+        },
+        "category_page": {
+          "n": 3,
+          "of": 63,
+          "pct": 4.8
+        },
+        "documentation_or_help": {
+          "n": 1,
+          "of": 63,
+          "pct": 1.6
+        }
+      },
+      "page_kind": {
+        "article": {
+          "n": 28,
+          "of": 92,
+          "pct": 30.4
+        },
+        "product_or_service_detail_page": {
+          "n": 22,
+          "of": 92,
+          "pct": 23.9
+        },
+        "best_list": {
+          "n": 10,
+          "of": 92,
+          "pct": 10.9
+        },
+        "comparison": {
+          "n": 10,
+          "of": 92,
+          "pct": 10.9
+        },
+        "documentation_or_help": {
+          "n": 8,
+          "of": 92,
+          "pct": 8.7
+        },
+        "official_register_or_fee_table": {
+          "n": 4,
+          "of": 92,
+          "pct": 4.3
+        },
+        "profile_page": {
+          "n": 4,
+          "of": 92,
+          "pct": 4.3
+        },
+        "category_page": {
+          "n": 3,
+          "of": 92,
+          "pct": 3.3
+        },
+        "one_question_one_page": {
+          "n": 3,
+          "of": 92,
+          "pct": 3.3
+        }
+      },
+      "has_html_table": {
+        "n": 47,
+        "of": 89,
+        "pct": 52.8
+      },
+      "has_faq_block": {
+        "n": 44,
+        "of": 81,
+        "pct": 54.3
+      },
+      "earliest_quoted_line_in_top_30pct": {
+        "n": 65,
+        "of": 82,
+        "pct": 79.3
+      },
+      "earliest_quoted_line_in_top_10pct": {
+        "n": 41,
+        "of": 82,
+        "pct": 50.0
+      }
+    },
+    "by_cited_by": {
+      "chatgpt_only": {
+        "pages": 35,
+        "owner": {
+          "business_own_site": {
+            "n": 20,
+            "of": 35,
+            "pct": 57.1
+          },
+          "third_party_media_or_directory": {
+            "n": 8,
+            "of": 35,
+            "pct": 22.9
+          },
+          "government_or_public": {
+            "n": 7,
+            "of": 35,
+            "pct": 20.0
+          }
+        },
+        "page_kind_of_business_own_site_pages": {
+          "product_or_service_detail_page": {
+            "n": 14,
+            "of": 20,
+            "pct": 70.0,
+            "small_sample": true
+          },
+          "article": {
+            "n": 3,
+            "of": 20,
+            "pct": 15.0,
+            "small_sample": true
+          },
+          "category_page": {
+            "n": 1,
+            "of": 20,
+            "pct": 5.0,
+            "small_sample": true
+          },
+          "documentation_or_help": {
+            "n": 1,
+            "of": 20,
+            "pct": 5.0,
+            "small_sample": true
+          },
+          "profile_page": {
+            "n": 1,
+            "of": 20,
+            "pct": 5.0,
+            "small_sample": true
+          }
+        },
+        "page_kind": {
+          "product_or_service_detail_page": {
+            "n": 14,
+            "of": 35,
+            "pct": 40.0
+          },
+          "article": {
+            "n": 5,
+            "of": 35,
+            "pct": 14.3
+          },
+          "documentation_or_help": {
+            "n": 4,
+            "of": 35,
+            "pct": 11.4
+          },
+          "best_list": {
+            "n": 3,
+            "of": 35,
+            "pct": 8.6
+          },
+          "official_register_or_fee_table": {
+            "n": 3,
+            "of": 35,
+            "pct": 8.6
+          },
+          "comparison": {
+            "n": 2,
+            "of": 35,
+            "pct": 5.7
+          },
+          "one_question_one_page": {
+            "n": 2,
+            "of": 35,
+            "pct": 5.7
+          },
+          "category_page": {
+            "n": 1,
+            "of": 35,
+            "pct": 2.9
+          },
+          "profile_page": {
+            "n": 1,
+            "of": 35,
+            "pct": 2.9
+          }
+        },
+        "has_html_table": {
+          "n": 15,
+          "of": 33,
+          "pct": 45.5
+        },
+        "has_faq_block": {
+          "n": 13,
+          "of": 29,
+          "pct": 44.8,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_30pct": {
+          "n": 22,
+          "of": 29,
+          "pct": 75.9,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_10pct": {
+          "n": 14,
+          "of": 29,
+          "pct": 48.3,
+          "small_sample": true
+        }
+      },
+      "both_engines": {
+        "pages": 15,
+        "owner": {
+          "business_own_site": {
+            "n": 9,
+            "of": 15,
+            "pct": 60.0,
+            "small_sample": true
+          },
+          "government_or_public": {
+            "n": 5,
+            "of": 15,
+            "pct": 33.3,
+            "small_sample": true
+          },
+          "third_party_media_or_directory": {
+            "n": 1,
+            "of": 15,
+            "pct": 6.7,
+            "small_sample": true
+          }
+        },
+        "page_kind_of_business_own_site_pages": {
+          "product_or_service_detail_page": {
+            "n": 4,
+            "of": 9,
+            "pct": 44.4,
+            "small_sample": true
+          },
+          "profile_page": {
+            "n": 3,
+            "of": 9,
+            "pct": 33.3,
+            "small_sample": true
+          },
+          "article": {
+            "n": 1,
+            "of": 9,
+            "pct": 11.1,
+            "small_sample": true
+          },
+          "category_page": {
+            "n": 1,
+            "of": 9,
+            "pct": 11.1,
+            "small_sample": true
+          }
+        },
+        "page_kind": {
+          "product_or_service_detail_page": {
+            "n": 4,
+            "of": 15,
+            "pct": 26.7,
+            "small_sample": true
+          },
+          "documentation_or_help": {
+            "n": 3,
+            "of": 15,
+            "pct": 20.0,
+            "small_sample": true
+          },
+          "profile_page": {
+            "n": 3,
+            "of": 15,
+            "pct": 20.0,
+            "small_sample": true
+          },
+          "article": {
+            "n": 2,
+            "of": 15,
+            "pct": 13.3,
+            "small_sample": true
+          },
+          "category_page": {
+            "n": 1,
+            "of": 15,
+            "pct": 6.7,
+            "small_sample": true
+          },
+          "official_register_or_fee_table": {
+            "n": 1,
+            "of": 15,
+            "pct": 6.7,
+            "small_sample": true
+          },
+          "one_question_one_page": {
+            "n": 1,
+            "of": 15,
+            "pct": 6.7,
+            "small_sample": true
+          }
+        },
+        "has_html_table": {
+          "n": 8,
+          "of": 15,
+          "pct": 53.3,
+          "small_sample": true
+        },
+        "has_faq_block": {
+          "n": 7,
+          "of": 14,
+          "pct": 50.0,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_30pct": {
+          "n": 10,
+          "of": 14,
+          "pct": 71.4,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_10pct": {
+          "n": 7,
+          "of": 14,
+          "pct": 50.0,
+          "small_sample": true
+        }
+      },
+      "google_ai_mode_only": {
+        "pages": 42,
+        "owner": {
+          "business_own_site": {
+            "n": 34,
+            "of": 42,
+            "pct": 81.0
+          },
+          "third_party_media_or_directory": {
+            "n": 7,
+            "of": 42,
+            "pct": 16.7
+          },
+          "government_or_public": {
+            "n": 1,
+            "of": 42,
+            "pct": 2.4
+          }
+        },
+        "page_kind_of_business_own_site_pages": {
+          "article": {
+            "n": 20,
+            "of": 34,
+            "pct": 58.8
+          },
+          "comparison": {
+            "n": 5,
+            "of": 34,
+            "pct": 14.7
+          },
+          "best_list": {
+            "n": 4,
+            "of": 34,
+            "pct": 11.8
+          },
+          "product_or_service_detail_page": {
+            "n": 4,
+            "of": 34,
+            "pct": 11.8
+          },
+          "category_page": {
+            "n": 1,
+            "of": 34,
+            "pct": 2.9
+          }
+        },
+        "page_kind": {
+          "article": {
+            "n": 21,
+            "of": 42,
+            "pct": 50.0
+          },
+          "comparison": {
+            "n": 8,
+            "of": 42,
+            "pct": 19.0
+          },
+          "best_list": {
+            "n": 7,
+            "of": 42,
+            "pct": 16.7
+          },
+          "product_or_service_detail_page": {
+            "n": 4,
+            "of": 42,
+            "pct": 9.5
+          },
+          "category_page": {
+            "n": 1,
+            "of": 42,
+            "pct": 2.4
+          },
+          "documentation_or_help": {
+            "n": 1,
+            "of": 42,
+            "pct": 2.4
+          }
+        },
+        "has_html_table": {
+          "n": 24,
+          "of": 41,
+          "pct": 58.5
+        },
+        "has_faq_block": {
+          "n": 24,
+          "of": 38,
+          "pct": 63.2
+        },
+        "earliest_quoted_line_in_top_30pct": {
+          "n": 33,
+          "of": 39,
+          "pct": 84.6
+        },
+        "earliest_quoted_line_in_top_10pct": {
+          "n": 20,
+          "of": 39,
+          "pct": 51.3
+        }
+      }
+    },
+    "by_industry": {
+      "dental_aesthetics": {
+        "pages": 16,
+        "owner": {
+          "business_own_site": {
+            "n": 12,
+            "of": 16,
+            "pct": 75.0,
+            "small_sample": true
+          },
+          "government_or_public": {
+            "n": 4,
+            "of": 16,
+            "pct": 25.0,
+            "small_sample": true
+          }
+        },
+        "page_kind_of_business_own_site_pages": {
+          "article": {
+            "n": 8,
+            "of": 12,
+            "pct": 66.7,
+            "small_sample": true
+          },
+          "product_or_service_detail_page": {
+            "n": 3,
+            "of": 12,
+            "pct": 25.0,
+            "small_sample": true
+          },
+          "comparison": {
+            "n": 1,
+            "of": 12,
+            "pct": 8.3,
+            "small_sample": true
+          }
+        },
+        "page_kind": {
+          "article": {
+            "n": 8,
+            "of": 16,
+            "pct": 50.0,
+            "small_sample": true
+          },
+          "product_or_service_detail_page": {
+            "n": 3,
+            "of": 16,
+            "pct": 18.8,
+            "small_sample": true
+          },
+          "official_register_or_fee_table": {
+            "n": 2,
+            "of": 16,
+            "pct": 12.5,
+            "small_sample": true
+          },
+          "comparison": {
+            "n": 1,
+            "of": 16,
+            "pct": 6.2,
+            "small_sample": true
+          },
+          "documentation_or_help": {
+            "n": 1,
+            "of": 16,
+            "pct": 6.2,
+            "small_sample": true
+          },
+          "one_question_one_page": {
+            "n": 1,
+            "of": 16,
+            "pct": 6.2,
+            "small_sample": true
+          }
+        },
+        "has_html_table": {
+          "n": 11,
+          "of": 16,
+          "pct": 68.8,
+          "small_sample": true
+        },
+        "has_faq_block": {
+          "n": 10,
+          "of": 14,
+          "pct": 71.4,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_30pct": {
+          "n": 11,
+          "of": 15,
+          "pct": 73.3,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_10pct": {
+          "n": 9,
+          "of": 15,
+          "pct": 60.0,
+          "small_sample": true
+        }
+      },
+      "family_law": {
+        "pages": 18,
+        "owner": {
+          "business_own_site": {
+            "n": 10,
+            "of": 18,
+            "pct": 55.6,
+            "small_sample": true
+          },
+          "government_or_public": {
+            "n": 6,
+            "of": 18,
+            "pct": 33.3,
+            "small_sample": true
+          },
+          "third_party_media_or_directory": {
+            "n": 2,
+            "of": 18,
+            "pct": 11.1,
+            "small_sample": true
+          }
+        },
+        "page_kind_of_business_own_site_pages": {
+          "article": {
+            "n": 6,
+            "of": 10,
+            "pct": 60.0,
+            "small_sample": true
+          },
+          "category_page": {
+            "n": 2,
+            "of": 10,
+            "pct": 20.0,
+            "small_sample": true
+          },
+          "product_or_service_detail_page": {
+            "n": 2,
+            "of": 10,
+            "pct": 20.0,
+            "small_sample": true
+          }
+        },
+        "page_kind": {
+          "article": {
+            "n": 7,
+            "of": 18,
+            "pct": 38.9,
+            "small_sample": true
+          },
+          "documentation_or_help": {
+            "n": 5,
+            "of": 18,
+            "pct": 27.8,
+            "small_sample": true
+          },
+          "category_page": {
+            "n": 2,
+            "of": 18,
+            "pct": 11.1,
+            "small_sample": true
+          },
+          "product_or_service_detail_page": {
+            "n": 2,
+            "of": 18,
+            "pct": 11.1,
+            "small_sample": true
+          },
+          "official_register_or_fee_table": {
+            "n": 1,
+            "of": 18,
+            "pct": 5.6,
+            "small_sample": true
+          },
+          "one_question_one_page": {
+            "n": 1,
+            "of": 18,
+            "pct": 5.6,
+            "small_sample": true
+          }
+        },
+        "has_html_table": {
+          "n": 5,
+          "of": 18,
+          "pct": 27.8,
+          "small_sample": true
+        },
+        "has_faq_block": {
+          "n": 7,
+          "of": 17,
+          "pct": 41.2,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_30pct": {
+          "n": 14,
+          "of": 14,
+          "pct": 100.0,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_10pct": {
+          "n": 9,
+          "of": 14,
+          "pct": 64.3,
+          "small_sample": true
+        }
+      },
+      "tuition_education": {
+        "pages": 18,
+        "owner": {
+          "business_own_site": {
+            "n": 15,
+            "of": 18,
+            "pct": 83.3,
+            "small_sample": true
+          },
+          "third_party_media_or_directory": {
+            "n": 2,
+            "of": 18,
+            "pct": 11.1,
+            "small_sample": true
+          },
+          "government_or_public": {
+            "n": 1,
+            "of": 18,
+            "pct": 5.6,
+            "small_sample": true
+          }
+        },
+        "page_kind_of_business_own_site_pages": {
+          "product_or_service_detail_page": {
+            "n": 6,
+            "of": 15,
+            "pct": 40.0,
+            "small_sample": true
+          },
+          "article": {
+            "n": 4,
+            "of": 15,
+            "pct": 26.7,
+            "small_sample": true
+          },
+          "profile_page": {
+            "n": 4,
+            "of": 15,
+            "pct": 26.7,
+            "small_sample": true
+          },
+          "best_list": {
+            "n": 1,
+            "of": 15,
+            "pct": 6.7,
+            "small_sample": true
+          }
+        },
+        "page_kind": {
+          "product_or_service_detail_page": {
+            "n": 6,
+            "of": 18,
+            "pct": 33.3,
+            "small_sample": true
+          },
+          "article": {
+            "n": 5,
+            "of": 18,
+            "pct": 27.8,
+            "small_sample": true
+          },
+          "profile_page": {
+            "n": 4,
+            "of": 18,
+            "pct": 22.2,
+            "small_sample": true
+          },
+          "best_list": {
+            "n": 1,
+            "of": 18,
+            "pct": 5.6,
+            "small_sample": true
+          },
+          "documentation_or_help": {
+            "n": 1,
+            "of": 18,
+            "pct": 5.6,
+            "small_sample": true
+          },
+          "official_register_or_fee_table": {
+            "n": 1,
+            "of": 18,
+            "pct": 5.6,
+            "small_sample": true
+          }
+        },
+        "has_html_table": {
+          "n": 9,
+          "of": 17,
+          "pct": 52.9,
+          "small_sample": true
+        },
+        "has_faq_block": {
+          "n": 10,
+          "of": 18,
+          "pct": 55.6,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_30pct": {
+          "n": 15,
+          "of": 18,
+          "pct": 83.3,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_10pct": {
+          "n": 11,
+          "of": 18,
+          "pct": 61.1,
+          "small_sample": true
+        }
+      },
+      "b2b_saas": {
+        "pages": 21,
+        "owner": {
+          "business_own_site": {
+            "n": 17,
+            "of": 21,
+            "pct": 81.0,
+            "small_sample": true
+          },
+          "third_party_media_or_directory": {
+            "n": 4,
+            "of": 21,
+            "pct": 19.0,
+            "small_sample": true
+          }
+        },
+        "page_kind_of_business_own_site_pages": {
+          "product_or_service_detail_page": {
+            "n": 7,
+            "of": 17,
+            "pct": 41.2,
+            "small_sample": true
+          },
+          "comparison": {
+            "n": 4,
+            "of": 17,
+            "pct": 23.5,
+            "small_sample": true
+          },
+          "best_list": {
+            "n": 3,
+            "of": 17,
+            "pct": 17.6,
+            "small_sample": true
+          },
+          "article": {
+            "n": 2,
+            "of": 17,
+            "pct": 11.8,
+            "small_sample": true
+          },
+          "documentation_or_help": {
+            "n": 1,
+            "of": 17,
+            "pct": 5.9,
+            "small_sample": true
+          }
+        },
+        "page_kind": {
+          "comparison": {
+            "n": 7,
+            "of": 21,
+            "pct": 33.3,
+            "small_sample": true
+          },
+          "product_or_service_detail_page": {
+            "n": 7,
+            "of": 21,
+            "pct": 33.3,
+            "small_sample": true
+          },
+          "best_list": {
+            "n": 4,
+            "of": 21,
+            "pct": 19.0,
+            "small_sample": true
+          },
+          "article": {
+            "n": 2,
+            "of": 21,
+            "pct": 9.5,
+            "small_sample": true
+          },
+          "documentation_or_help": {
+            "n": 1,
+            "of": 21,
+            "pct": 4.8,
+            "small_sample": true
+          }
+        },
+        "has_html_table": {
+          "n": 13,
+          "of": 20,
+          "pct": 65.0,
+          "small_sample": true
+        },
+        "has_faq_block": {
+          "n": 17,
+          "of": 20,
+          "pct": 85.0,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_30pct": {
+          "n": 13,
+          "of": 19,
+          "pct": 68.4,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_10pct": {
+          "n": 7,
+          "of": 19,
+          "pct": 36.8,
+          "small_sample": true
+        }
+      },
+      "ecommerce": {
+        "pages": 19,
+        "owner": {
+          "business_own_site": {
+            "n": 9,
+            "of": 19,
+            "pct": 47.4,
+            "small_sample": true
+          },
+          "third_party_media_or_directory": {
+            "n": 8,
+            "of": 19,
+            "pct": 42.1,
+            "small_sample": true
+          },
+          "government_or_public": {
+            "n": 2,
+            "of": 19,
+            "pct": 10.5,
+            "small_sample": true
+          }
+        },
+        "page_kind_of_business_own_site_pages": {
+          "article": {
+            "n": 4,
+            "of": 9,
+            "pct": 44.4,
+            "small_sample": true
+          },
+          "product_or_service_detail_page": {
+            "n": 4,
+            "of": 9,
+            "pct": 44.4,
+            "small_sample": true
+          },
+          "category_page": {
+            "n": 1,
+            "of": 9,
+            "pct": 11.1,
+            "small_sample": true
+          }
+        },
+        "page_kind": {
+          "article": {
+            "n": 6,
+            "of": 19,
+            "pct": 31.6,
+            "small_sample": true
+          },
+          "best_list": {
+            "n": 5,
+            "of": 19,
+            "pct": 26.3,
+            "small_sample": true
+          },
+          "product_or_service_detail_page": {
+            "n": 4,
+            "of": 19,
+            "pct": 21.1,
+            "small_sample": true
+          },
+          "comparison": {
+            "n": 2,
+            "of": 19,
+            "pct": 10.5,
+            "small_sample": true
+          },
+          "category_page": {
+            "n": 1,
+            "of": 19,
+            "pct": 5.3,
+            "small_sample": true
+          },
+          "one_question_one_page": {
+            "n": 1,
+            "of": 19,
+            "pct": 5.3,
+            "small_sample": true
+          }
+        },
+        "has_html_table": {
+          "n": 9,
+          "of": 18,
+          "pct": 50.0,
+          "small_sample": true
+        },
+        "has_faq_block": {
+          "n": 0,
+          "of": 12,
+          "pct": 0.0,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_30pct": {
+          "n": 12,
+          "of": 16,
+          "pct": 75.0,
+          "small_sample": true
+        },
+        "earliest_quoted_line_in_top_10pct": {
+          "n": 5,
+          "of": 16,
+          "pct": 31.2,
+          "small_sample": true
+        }
+      }
+    }
+  }
+}

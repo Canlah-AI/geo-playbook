@@ -10,7 +10,7 @@
     {
       "name": "geo-playbook",
       "source": "./plugins/geo-playbook",
-      "description": "Audit and plan a website's visibility in AI answers with the Canlah AI GEO Playbook: crawler access, identity, baseline, 46 page types, regulated-industry compliance, off-site work, monthly retests.",
+      "description": "Audit and plan a website's visibility in AI answers with the Canlah AI GEO Playbook: crawler access, identity, baseline, 46 page types, regulated-industry compliance, off-site work, monthly retests. Also: which kinds of sources ChatGPT and Google AI Mode cited for Singapore buyer questions, by industry and question type, from an open dataset.",
       "version": "1.2.0",
       "author": {
         "name": "Canlah AI",
